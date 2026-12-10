@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-10
 
 The client is now generated from the [official TMDB OpenAPI specification](https://developer.themoviedb.org/openapi/tmdb-api.json)
 instead of a hand-maintained one. The public API is completely different: see the breaking changes below and the
@@ -591,8 +591,8 @@ was used by several endpoints.
 
 </details>
 
-[Unreleased]: https://github.com/bcourtine/tmdb-client-rs/compare/1.8.0...HEAD
-[2.0.0]: https://github.com/bcourtine/tmdb-client-rs/compare/1.8.0...v2
+[Unreleased]: https://github.com/bcourtine/tmdb-client-rs/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/bcourtine/tmdb-client-rs/compare/1.8.0...2.0.0
 [1.8.0]: https://github.com/bcourtine/tmdb-client-rs/compare/1.7.0...1.8.0
 [1.7.0]: https://github.com/bcourtine/tmdb-client-rs/compare/1.6.0...1.7.0
 [1.6.0]: https://github.com/bcourtine/tmdb-client-rs/compare/1.5.4...1.6.0
