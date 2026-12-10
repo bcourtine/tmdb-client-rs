@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **TMDB API v4** support, in `tmdb_client::v4` (`models`, blocking `apis`, `async_apis`), generated from the
+  [official v4 specification](https://developer.themoviedb.org/v4/openapi/tmdb-api.json):
+  - auth: `auth_create_request_token`, `auth_create_access_token`, `auth_logout`;
+  - account: `account_lists`, `account_favorite_movies`, `account_favorite_tv`, `account_rated_movies`,
+    `account_rated_tv`, `account_movie_watchlist`, `account_tv_watchlist`, `account_movie_recommendations`,
+    `account_tv_recommendations`;
+  - lists: `list_details`, `list_create`, `list_update`, `list_delete`, `list_add_items`, `list_update_items`,
+    `list_remove_items`, `list_clear`, `list_item_status`.
+- `TMDB_ACCESS_TOKEN` environment variable (`tmdb_client::ACCESS_TOKEN_ENV_VAR`).
+
+### Changed
+
+- `Configuration::from_env()` uses the bearer token of `TMDB_ACCESS_TOKEN` when it is set, and falls back to the v3
+  API key of `TMDB_API_KEY` as before.
+
 ## [2.0.0] - 2026-12-10
 
 The client is now generated from the [official TMDB OpenAPI specification](https://developer.themoviedb.org/openapi/tmdb-api.json)

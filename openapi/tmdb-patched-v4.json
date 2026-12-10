@@ -1,0 +1,1730 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TMDB API v4",
+    "version": "4",
+    "description": "Rust client for The Movie Database (TMDB) API v4, generated from a patched version of the official OpenAPI specification."
+  },
+  "servers": [
+    {
+      "url": "https://api.themoviedb.org"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "api_key": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "api_key",
+        "description": "TMDB v3 API key."
+      },
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "TMDB v4 API read access token."
+      }
+    },
+    "schemas": {
+      "AccessToken": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string"
+          },
+          "access_token": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "status_message": {
+            "type": "string"
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AccessTokenBody": {
+        "type": "object",
+        "required": [
+          "request_token"
+        ],
+        "properties": {
+          "request_token": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountRating": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "ListAuthor": {
+        "type": "object",
+        "properties": {
+          "avatar_path": {
+            "type": "string"
+          },
+          "gravatar_hash": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
+      "ListCreate": {
+        "type": "object",
+        "properties": {
+          "status_message": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ListCreateBody": {
+        "type": "object",
+        "required": [
+          "name",
+          "iso_639_1"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "iso_639_1": {
+            "type": "string"
+          },
+          "iso_3166_1": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ListDetails": {
+        "type": "object",
+        "properties": {
+          "average_rating": {
+            "type": "number",
+            "format": "double"
+          },
+          "backdrop_path": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MediaListItem"
+            }
+          },
+          "comments": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/ListAuthor"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "iso_3166_1": {
+            "type": "string"
+          },
+          "iso_639_1": {
+            "type": "string"
+          },
+          "item_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "object_ids": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "poster_path": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "revenue": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "runtime": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sort_by": {
+            "type": "string"
+          },
+          "total_pages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total_results": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ListItem": {
+        "type": "object",
+        "required": [
+          "media_type",
+          "media_id"
+        ],
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "media_id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ListItemComment": {
+        "type": "object",
+        "required": [
+          "media_type",
+          "media_id"
+        ],
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "media_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "comment": {
+            "type": "string"
+          }
+        }
+      },
+      "ListItemCommentsBody": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListItemComment"
+            }
+          }
+        }
+      },
+      "ListItemResult": {
+        "type": "object",
+        "properties": {
+          "media_type": {
+            "type": "string"
+          },
+          "media_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ListItemStatus": {
+        "type": "object",
+        "properties": {
+          "media_type": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "status_message": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "media_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ListItemsBody": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListItem"
+            }
+          }
+        }
+      },
+      "ListItemsResults": {
+        "type": "object",
+        "properties": {
+          "status_message": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListItemResult"
+            }
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ListModified": {
+        "type": "object",
+        "properties": {
+          "items_deleted": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status_message": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "success": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ListPage": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListSummary"
+            }
+          },
+          "total_pages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total_results": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ListSummary": {
+        "type": "object",
+        "properties": {
+          "account_object_id": {
+            "type": "string"
+          },
+          "adult": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "average_rating": {
+            "type": "number",
+            "format": "double"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "featured": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "iso_3166_1": {
+            "type": "string"
+          },
+          "iso_639_1": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "number_of_items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "public": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "revenue": {
+            "type": "string"
+          },
+          "runtime": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sort_by": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        }
+      },
+      "ListUpdateBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "sort_by": {
+            "type": "string"
+          }
+        }
+      },
+      "LogoutBody": {
+        "type": "object",
+        "required": [
+          "access_token"
+        ],
+        "properties": {
+          "access_token": {
+            "type": "string"
+          }
+        }
+      },
+      "MediaListItem": {
+        "type": "object",
+        "properties": {
+          "adult": {
+            "type": "boolean"
+          },
+          "backdrop_path": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "title": {
+            "type": "string"
+          },
+          "original_language": {
+            "type": "string"
+          },
+          "original_title": {
+            "type": "string"
+          },
+          "overview": {
+            "type": "string"
+          },
+          "poster_path": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "genre_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "popularity": {
+            "type": "number",
+            "format": "double"
+          },
+          "release_date": {
+            "type": "string"
+          },
+          "video": {
+            "type": "boolean"
+          },
+          "vote_average": {
+            "type": "number",
+            "format": "double"
+          },
+          "vote_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "MediaType": {
+        "type": "string",
+        "enum": [
+          "movie",
+          "tv"
+        ]
+      },
+      "MovieListItem": {
+        "type": "object",
+        "properties": {
+          "adult": {
+            "type": "boolean"
+          },
+          "backdrop_path": {
+            "type": "string"
+          },
+          "genre_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "original_language": {
+            "type": "string"
+          },
+          "original_title": {
+            "type": "string"
+          },
+          "overview": {
+            "type": "string"
+          },
+          "popularity": {
+            "type": "number",
+            "format": "double"
+          },
+          "poster_path": {
+            "type": "string"
+          },
+          "release_date": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "video": {
+            "type": "boolean"
+          },
+          "vote_average": {
+            "type": "number",
+            "format": "double"
+          },
+          "vote_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "account_rating": {
+            "$ref": "#/components/schemas/AccountRating"
+          },
+          "media_type": {
+            "type": "string"
+          }
+        }
+      },
+      "MoviePage": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MovieListItem"
+            }
+          },
+          "total_pages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total_results": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RequestToken": {
+        "type": "object",
+        "properties": {
+          "status_message": {
+            "type": "string"
+          },
+          "request_token": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RequestTokenBody": {
+        "type": "object",
+        "properties": {
+          "redirect_to": {
+            "type": "string"
+          }
+        }
+      },
+      "StatusResponse": {
+        "type": "object",
+        "properties": {
+          "status_message": {
+            "type": "string"
+          },
+          "success": {
+            "type": "boolean"
+          },
+          "status_code": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "TvListItem": {
+        "type": "object",
+        "properties": {
+          "adult": {
+            "type": "boolean"
+          },
+          "backdrop_path": {
+            "type": "string"
+          },
+          "genre_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "origin_country": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "original_language": {
+            "type": "string"
+          },
+          "original_name": {
+            "type": "string"
+          },
+          "overview": {
+            "type": "string"
+          },
+          "popularity": {
+            "type": "number",
+            "format": "double"
+          },
+          "poster_path": {
+            "type": "string"
+          },
+          "first_air_date": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "vote_average": {
+            "type": "number",
+            "format": "double"
+          },
+          "vote_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "account_rating": {
+            "$ref": "#/components/schemas/AccountRating"
+          },
+          "media_type": {
+            "type": "string"
+          }
+        }
+      },
+      "TvPage": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TvListItem"
+            }
+          },
+          "total_pages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total_results": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "api_key": []
+    },
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/4/account/{account_object_id}/lists": {
+      "get": {
+        "summary": "Lists",
+        "description": "Get the custom lists that a user has created.",
+        "operationId": "account-lists",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListPage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/account/{account_object_id}/movie/favorites": {
+      "get": {
+        "summary": "Favorite Movies",
+        "description": "Get a users list of favourite movies.",
+        "operationId": "account-favorite-movies",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at.asc",
+                "created_at.desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoviePage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/account/{account_object_id}/tv/favorites": {
+      "get": {
+        "summary": "Favorite TV Shows",
+        "description": "Get a users list of favourite TV shows.",
+        "operationId": "account-favorite-tv",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at.asc",
+                "created_at.desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TvPage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/account/{account_object_id}/movie/rated": {
+      "get": {
+        "summary": "Rated Movies",
+        "description": "Get a users rated movies.",
+        "operationId": "account-rated-movies",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at.asc",
+                "created_at.desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoviePage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/account/{account_object_id}/tv/rated": {
+      "get": {
+        "summary": "Rated TV Shows",
+        "description": "Get a users rated TV shows.",
+        "operationId": "account-rated-tv",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at.asc",
+                "created_at.desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TvPage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/account/{account_object_id}/movie/recommendations": {
+      "get": {
+        "summary": "Recommended Movies",
+        "description": "Get a users list of recommended movies.",
+        "operationId": "account-movie-recommendations",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoviePage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/account/{account_object_id}/tv/recommendations": {
+      "get": {
+        "summary": "Recommended TV Shows",
+        "description": "Get a users list of recommended TV shows.",
+        "operationId": "account-tv-recommendations",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TvPage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/account/{account_object_id}/movie/watchlist": {
+      "get": {
+        "summary": "Watchlist Movies",
+        "description": "Get a users movie watchlist.",
+        "operationId": "account-movie-watchlist",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at.asc",
+                "created_at.desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoviePage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/account/{account_object_id}/tv/watchlist": {
+      "get": {
+        "summary": "Watchlist TV Shows",
+        "description": "Get a users TV watchlist.",
+        "operationId": "account-tv-watchlist",
+        "parameters": [
+          {
+            "name": "account_object_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at.asc",
+                "created_at.desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TvPage"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/4/auth/access_token": {
+      "post": {
+        "summary": "Create Access Token",
+        "description": "",
+        "operationId": "auth-create-access-token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessTokenBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessToken"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Auth"
+        ],
+        "parameters": []
+      },
+      "delete": {
+        "summary": "Logout",
+        "description": "Log out of a session.",
+        "operationId": "auth-logout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogoutBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Auth"
+        ],
+        "parameters": []
+      }
+    },
+    "/4/auth/request_token": {
+      "post": {
+        "summary": "Create Request Token",
+        "description": "",
+        "operationId": "auth-create-request-token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestTokenBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestToken"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Auth"
+        ],
+        "parameters": []
+      }
+    },
+    "/4/list/{list_id}": {
+      "get": {
+        "summary": "Details",
+        "description": "Retrieve a list by id.",
+        "operationId": "list-details",
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "required": true
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDetails"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Lists"
+        ]
+      },
+      "put": {
+        "summary": "Update",
+        "description": "Update the details of a list.",
+        "operationId": "list-update",
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListUpdateBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Lists"
+        ]
+      },
+      "delete": {
+        "summary": "Delete",
+        "description": "Delete a list.",
+        "operationId": "list-delete",
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Lists"
+        ]
+      }
+    },
+    "/4/list/{list_id}/items": {
+      "post": {
+        "summary": "Add Items",
+        "description": "Add items to a list.",
+        "operationId": "list-add-items",
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListItemsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListItemsResults"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Lists"
+        ]
+      },
+      "delete": {
+        "summary": "Remove Items",
+        "description": "Remove items from a list",
+        "operationId": "list-remove-items",
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListItemsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListItemsResults"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Lists"
+        ]
+      },
+      "put": {
+        "summary": "Update Items",
+        "description": "Update an individual item on a list",
+        "operationId": "list-update-items",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListItemCommentsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListItemsResults"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "tags": [
+          "Lists"
+        ]
+      }
+    },
+    "/4/list/{list_id}/clear": {
+      "get": {
+        "summary": "Clear",
+        "description": "Clear all of the items on a list.",
+        "operationId": "list-clear",
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListModified"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Lists"
+        ]
+      }
+    },
+    "/4/list": {
+      "post": {
+        "summary": "Create",
+        "description": "Create a new list.",
+        "operationId": "list-create",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListCreateBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCreate"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Lists"
+        ],
+        "parameters": []
+      }
+    },
+    "/4/list/{list_id}/item_status": {
+      "get": {
+        "summary": "Item Status",
+        "description": "Check if an item is on a list.",
+        "operationId": "list-item-status",
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "required": true
+          },
+          {
+            "name": "media_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "media_type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "",
+                "movie",
+                "tv"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListItemStatus"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "tags": [
+          "Lists"
+        ]
+      }
+    }
+  }
+}

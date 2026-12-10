@@ -6,7 +6,7 @@ deserializes into the generated model: this is how type errors of the official s
 
 Endpoints needing a user session (account, guest session, account states) are skipped.
 
-Usage: gen_endpoint_tests.py <patched.json> <blocking tests.rs> <async tests.rs>
+Usage: gen_endpoint_tests.py <patched.json> <blocking tests.rs> <async tests.rs> [<module prefix, e.g. v4::>]
 """
 
 import json
@@ -26,7 +26,7 @@ SAMPLES = {
     "keyword_id": "180547",
     "season_id": "3624",
     "episode_id": "63056",
-    "list_id": "1",
+    "list_id": "1",                                     # The Marvel Universe (public)
     "credit_id": '"52fe4250c3a36847f80149f3".to_string()',
     "review_id": '"5488c29bc3a3686f4a00004a".to_string()',
     "external_id": '"tt0137523".to_string()',
@@ -34,9 +34,13 @@ SAMPLES = {
     "tv_episode_group_id": '"5acf93e60e0a26346d0000ce".to_string()',
     "time_window": '"day".to_string()',
     "query": '"star".to_string()',
+    "media_id": "1726",                                 # Iron Man, in list 1 (The Marvel Universe)
+    "media_type": '"movie".to_string()',
 }
 
-SKIPPED_PARAMS = {"session_id", "guest_session_id", "account_id"}
+SKIPPED_PARAMS = {"session_id", "guest_session_id", "account_id", "account_object_id"}
+# GET operations that modify data.
+SKIPPED_OPERATIONS = {"list-clear"}
 
 
 def snake(op_id):
@@ -55,7 +59,7 @@ def module(tag):
     return re.sub(r"(?<!^)(?=[A-Z])", "_", tag).lower() + "_api"
 
 
-def tests(spec, asynchronous):
+def tests(spec, asynchronous, prefix):
     out = []
     for path, item in spec["paths"].items():
         op = item.get("get")
@@ -65,6 +69,8 @@ def tests(spec, asynchronous):
         if any(p["name"] in SKIPPED_PARAMS and p.get("required") for p in params) or "account_states" in path:
             continue
         op_id = op["operationId"]
+        if op_id in SKIPPED_OPERATIONS:
+            continue
         fields = []
         for p in params:
             name = field(p["name"])
@@ -78,11 +84,11 @@ def tests(spec, asynchronous):
             call = f"{snake(op_id)}(&configuration())"
         if asynchronous:
             out.append(f"#[tokio::test]\nasync fn {snake(op_id)}_works() {{\n"
-                       f"    use tmdb_client::async_apis::{mod}::*;\n"
+                       f"    use tmdb_client::{prefix}async_apis::{mod}::*;\n"
                        f"    {call}.await.unwrap();\n}}\n")
         else:
             out.append(f"#[test]\nfn {snake(op_id)}_works() {{\n"
-                       f"    use tmdb_client::apis::{mod}::*;\n"
+                       f"    use tmdb_client::{prefix}apis::{mod}::*;\n"
                        f"    {call}.unwrap();\n}}\n")
     return out
 
@@ -104,11 +110,12 @@ fn configuration() -> Configuration {{
 
 def main():
     spec = json.load(open(sys.argv[1]))
+    prefix = sys.argv[4] if len(sys.argv) > 4 else ""
     for path, asynchronous in ((sys.argv[2], False), (sys.argv[3], True)):
         header = HEADER.format(feature="async" if asynchronous else "blocking",
-                               module="async_apis" if asynchronous else "apis")
+                               module=prefix + ("async_apis" if asynchronous else "apis"))
         with open(path, "w") as f:
-            f.write(header + "\n".join(tests(spec, asynchronous)))
+            f.write(header + "\n".join(tests(spec, asynchronous, prefix)))
 
 
 if __name__ == "__main__":

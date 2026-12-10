@@ -263,6 +263,8 @@ RESPONSE_ITEM_NAMES = {
 }
 
 COUNTRY_KEY = re.compile(r"^[A-Z]{2}(-[A-Z]{2})?$")
+# Keys of per-item maps in v4 lists (`{"movie:550": ...}`).
+MEDIA_KEY = re.compile(r"^(movie|tv):[0-9]+$")
 
 
 def keys(s):
@@ -346,6 +348,13 @@ PAGE_NAMES = {
     "Episode": "EpisodePage", "ChangedEntity": "ChangesPage", "TaggedImage": "TaggedImagePage",
     "CompanySummary": "CompanyPage", "CollectionSummary": "CollectionPage", "Keyword": "KeywordPage",
 }
+
+
+# Paginated responses that are not plain pages: operation id -> model name.
+PAGE_OVERRIDES = {}
+
+# Models added as is (referenced by request bodies).
+EXTRA_COMPONENTS = {}
 
 
 def pascal(op_id):
@@ -432,8 +441,8 @@ class Patcher:
             return s
 
         props = s.get("properties", {})
-        # One property per country (`{"US": ..., "FR": ...}`): this is a map.
-        if len(props) >= 2 and all(COUNTRY_KEY.match(k) for k in props):
+        # One property per country (`{"US": ..., "FR": ...}`) or per media: this is a map.
+        if len(props) >= 2 and (all(COUNTRY_KEY.match(k) for k in props) or all(MEDIA_KEY.match(k) for k in props)):
             value = {}
             for k, v in props.items():
                 value = self.merge(value, self.normalise(v, op, prop + "{}"), f"{op}.{prop}{{}}")
@@ -448,6 +457,8 @@ class Patcher:
         # Paginated responses.
         if has(k, "page", "results", "total_pages", "total_results"):
             item = s["properties"]["results"].get("items", {}).get("$ref", "").split("/")[-1]
+            if root and op in PAGE_OVERRIDES:
+                return self.register(PAGE_OVERRIDES[op], s, op)
             if item in PAGE_NAMES:
                 return self.register(PAGE_NAMES[item], s, op)
             if not root:
@@ -462,10 +473,11 @@ class Patcher:
 
     def run(self):
         spec = self.spec
+        version = spec.get("info", {}).get("version", "3")
         spec["info"] = {
-            "title": "TMDB API",
-            "version": "3",
-            "description": "Rust client for The Movie Database (TMDB) API v3, "
+            "title": "TMDB API" if version == "3" else f"TMDB API v{version}",
+            "version": version,
+            "description": f"Rust client for The Movie Database (TMDB) API v{version}, "
                            "generated from a patched version of the official OpenAPI specification.",
         }
         spec["servers"] = [{"url": "https://api.themoviedb.org"}]
@@ -492,6 +504,8 @@ class Patcher:
                 op["tags"] = [next(t for p, t in TAGS if op_id.startswith(p))]
                 self.fix_parameters(op)
                 self.fix_request_body(op)
+
+        self.components.update(copy.deepcopy(EXTRA_COMPONENTS))
 
         # Responses: only the 200 one is kept (errors are handled by the generic error type).
         for path, method, op in ops:
@@ -560,10 +574,116 @@ class Patcher:
                 raise SystemExit(f"Dangling reference: {ref}")
 
 
+# --------------------------------------------------------------------------------------
+# API v4
+# --------------------------------------------------------------------------------------
+#
+# v4 only covers user authentication, account and lists. Its official spec has the same
+# defects as the v3 one, plus a few of its own (fixed in `fix_v4_paths`).
+
+def _ref(name):
+    return {"$ref": f"#/components/schemas/{name}"}
+
+
+_V4_ITEMS = {"type": "array", "items": _ref("ListItem")}
+_V4_ITEMS_WITH_COMMENT = {"type": "array", "items": _ref("ListItemComment")}
+
+V4 = {
+    "OPERATION_ID_FIXES": {},
+    "TAGS": [("account-", "Account"), ("auth-", "Auth"), ("list-", "Lists")],
+    "STRING_PATH_PARAMS": {"account_object_id"},
+    "QUERY_PARAM_TYPES": {},
+    "REQUEST_BODIES": {
+        "auth-create-request-token": ("RequestTokenBody", {
+            "type": "object", "properties": {"redirect_to": {"type": "string"}}}),
+        "auth-create-access-token": ("AccessTokenBody", {
+            "type": "object", "required": ["request_token"], "properties": {"request_token": {"type": "string"}}}),
+        "auth-logout": ("LogoutBody", {
+            "type": "object", "required": ["access_token"], "properties": {"access_token": {"type": "string"}}}),
+        "list-create": ("ListCreateBody", {
+            "type": "object", "required": ["name", "iso_639_1"],
+            "properties": {"name": {"type": "string"}, "iso_639_1": {"type": "string"},
+                           "iso_3166_1": {"type": "string"}, "description": {"type": "string"},
+                           "public": {"type": "boolean"}}}),
+        "list-update": ("ListUpdateBody", {
+            "type": "object",
+            "properties": {"name": {"type": "string"}, "description": {"type": "string"},
+                           "public": {"type": "boolean"}, "sort_by": {"type": "string"}}}),
+        "list-add-items": ("ListItemsBody", {
+            "type": "object", "required": ["items"], "properties": {"items": _V4_ITEMS}}),
+        "list-remove-items": ("ListItemsBody", {
+            "type": "object", "required": ["items"], "properties": {"items": _V4_ITEMS}}),
+        "list-update-items": ("ListItemCommentsBody", {
+            "type": "object", "required": ["items"], "properties": {"items": _V4_ITEMS_WITH_COMMENT}}),
+    },
+    "RESPONSE_NAMES": {
+        "auth-create-request-token": "RequestToken",
+        "auth-create-access-token": "AccessToken",
+        "auth-logout": "StatusResponse",
+        "list-update": "StatusResponse",
+        "list-delete": "StatusResponse",
+        "list-clear": "ListModified",
+        "list-add-items": "ListItemsResults",
+        "list-remove-items": "ListItemsResults",
+        "list-update-items": "ListItemsResults",
+    },
+    "RESPONSE_SCHEMAS": {},
+    "RESPONSE_ITEM_NAMES": {},
+    "APPEND_TO_RESPONSE": {},
+    "EXTRA_COMPONENTS": {
+        "MediaType": {"type": "string", "enum": ["movie", "tv"]},
+        "ListItem": {
+            "type": "object", "required": ["media_type", "media_id"],
+            "properties": {"media_type": _ref("MediaType"), "media_id": {"type": "integer", "format": "int32"}}},
+        "ListItemComment": {
+            "type": "object", "required": ["media_type", "media_id"],
+            "properties": {"media_type": _ref("MediaType"), "media_id": {"type": "integer", "format": "int32"},
+                           "comment": {"type": "string"}}},
+    },
+    "MODEL_FIELD_TYPES": {
+        # Comment of each item (`null` when there is none).
+        ("ListDetails", "comments"): {"type": "object", "additionalProperties": {}},
+        ("ListDetails", "object_ids"): {"type": "object", "additionalProperties": {"type": "string"}},
+        ("AccountRating", "value"): NUMBER,
+    },
+    "PAGE_OVERRIDES": {"list-details": "ListDetails"},
+    "SHAPE_RULES": [
+        ("MediaListItem", lambda k, c: c[0] == "list-details" and c[1] == "results"),
+        ("ListAuthor", lambda k, c: c[1] == "created_by" and "username" in k),
+        ("ListSummary", lambda k, c: has(k, "number_of_items", "account_object_id")),
+        ("ListItemResult", lambda k, c: k == {"media_type", "media_id", "success"}),
+        ("AccountRating", lambda k, c: c[1] == "account_rating"),
+    ] + SHAPE_RULES,
+}
+
+
+def fix_v4_paths(spec):
+    paths = spec["paths"]
+    # A ReadMe page exported as an operation.
+    paths.pop("/", None)
+    # List deletion is documented on `/4/{list_id}` instead of `/4/list/{list_id}`.
+    if "/4/{list_id}" in paths:
+        paths.setdefault("/4/list/{list_id}", {}).update(paths.pop("/4/{list_id}"))
+    # `list_id` path parameter missing on `PUT /4/list/{list_id}/items`.
+    op = paths["/4/list/{list_id}/items"]["put"]
+    if not any(p["name"] == "list_id" for p in op.get("parameters", [])):
+        op["parameters"] = [{"name": "list_id", "in": "path", "required": True,
+                             "schema": {"type": "integer", "format": "int32"}}] + op.get("parameters", [])
+
+
+def use_v4(spec):
+    globals().update(V4)
+    fix_v4_paths(spec)
+
+
 def main():
-    src, dst = sys.argv[1], sys.argv[2]
+    args = sys.argv[1:]
+    v4 = "--v4" in args
+    src, dst = [a for a in args if a != "--v4"]
     with open(src) as f:
         spec = json.load(f)
+    if v4:
+        use_v4(spec)
     patcher = Patcher(spec)
     patched = patcher.run()
     with open(dst, "w") as f:
