@@ -1,42 +1,44 @@
-# SearchApi
+# \SearchApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_search_collection_paginated**](SearchApi.md#get_search_collection_paginated) | **get** /search/collection | Search Collections
-[**get_search_company_paginated**](SearchApi.md#get_search_company_paginated) | **get** /search/company | Search Companies
-[**get_search_keyword_paginated**](SearchApi.md#get_search_keyword_paginated) | **get** /search/keyword | Search Keywords
-[**get_search_movie_paginated**](SearchApi.md#get_search_movie_paginated) | **get** /search/movie | Search Movies
-[**get_search_multi_paginated**](SearchApi.md#get_search_multi_paginated) | **get** /search/multi | Multi Search
-[**get_search_person_paginated**](SearchApi.md#get_search_person_paginated) | **get** /search/person | Search People
-[**get_search_tv_paginated**](SearchApi.md#get_search_tv_paginated) | **get** /search/tv | Search TV Shows
+[**search_collection**](SearchApi.md#search_collection) | **GET** /3/search/collection | Collection
+[**search_company**](SearchApi.md#search_company) | **GET** /3/search/company | Company
+[**search_keyword**](SearchApi.md#search_keyword) | **GET** /3/search/keyword | Keyword
+[**search_movie**](SearchApi.md#search_movie) | **GET** /3/search/movie | Movie
+[**search_multi**](SearchApi.md#search_multi) | **GET** /3/search/multi | Multi
+[**search_person**](SearchApi.md#search_person) | **GET** /3/search/person | Person
+[**search_tv**](SearchApi.md#search_tv) | **GET** /3/search/tv | TV
 
 
 
-## get_search_collection_paginated
+## search_collection
 
-> crate::models::CollectionPaginated get_search_collection_paginated(query, language, page)
-Search Collections
+> models::CollectionPage search_collection(query, include_adult, language, page, region)
+Collection
 
-Search for collections.
+Search for collections by their original, translated and alternative names.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**query** | **String** | Pass a text query to search. This value should be URI encoded. | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**query** | **String** |  | [required] |
+**include_adult** | Option<**bool**> |  |  |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**region** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::CollectionPaginated**](CollectionPaginated.md)
+[**models::CollectionPage**](CollectionPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -46,28 +48,28 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_search_company_paginated
+## search_company
 
-> crate::models::CompanyPaginated get_search_company_paginated(query, page)
-Search Companies
+> models::CompanyPage search_company(query, page)
+Company
 
-Search for companies.
+Search for companies by their original and alternative names.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**query** | **String** | Pass a text query to search. This value should be URI encoded. | Required | 
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**query** | **String** |  | [required] |
+**page** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::CompanyPaginated**](CompanyPaginated.md)
+[**models::CompanyPage**](CompanyPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -77,28 +79,28 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_search_keyword_paginated
+## search_keyword
 
-> crate::models::KeywordPaginated get_search_keyword_paginated(query, page)
-Search Keywords
+> models::KeywordPage search_keyword(query, page)
+Keyword
 
-Search for keywords.
+Search for keywords by their name.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**query** | **String** | Pass a text query to search. This value should be URI encoded. | Required | 
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**query** | **String** |  | [required] |
+**page** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::KeywordPaginated**](KeywordPaginated.md)
+[**models::KeywordPage**](KeywordPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -108,33 +110,33 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_search_movie_paginated
+## search_movie
 
-> crate::models::MoviePaginated get_search_movie_paginated(query, year, primary_release_year, language, page, include_adult, region)
-Search Movies
+> models::MoviePage search_movie(query, include_adult, language, primary_release_year, page, region, year)
+Movie
 
-Search for movies.
+Search for movies by their original, translated and alternative titles.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**query** | **String** | Pass a text query to search. This value should be URI encoded. | Required | 
-**year** | **i32** |  |  | 
-**primary_release_year** | **i32** |  |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
-**include_adult** | **bool** | Choose whether to inlcude adult (pornography) content in the results. |  | [default to false]
-**region** | **String** | Specify a ISO 3166-1 code to filter release dates. |  | 
+**query** | **String** |  | [required] |
+**include_adult** | Option<**bool**> |  |  |
+**language** | Option<**String**> |  |  |
+**primary_release_year** | Option<**i32**> |  |  |
+**page** | Option<**i32**> |  |  |
+**region** | Option<**String**> |  |  |
+**year** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::MoviePaginated**](MoviePaginated.md)
+[**models::MoviePage**](MoviePage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -144,31 +146,30 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_search_multi_paginated
+## search_multi
 
-> crate::models::SearchMultiResultsPaginated get_search_multi_paginated(query, language, page, include_adult, region)
-Multi Search
+> models::MediaPage search_multi(query, include_adult, language, page)
+Multi
 
-Search multiple models in a single request. Multi search currently supports searching for movies, tv shows and people in a single request.
+Use multi search when you want to search for movies, TV shows and people in a single request.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**query** | **String** | Pass a text query to search. This value should be URI encoded. | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
-**include_adult** | **bool** | Choose whether to inlcude adult (pornography) content in the results. |  | [default to false]
-**region** | **String** | Specify a ISO 3166-1 code to filter release dates. |  | 
+**query** | **String** |  | [required] |
+**include_adult** | Option<**bool**> |  |  |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::SearchMultiResultsPaginated**](SearchMultiResultsPaginated.md)
+[**models::MediaPage**](MediaPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -178,31 +179,30 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_search_person_paginated
+## search_person
 
-> crate::models::PersonPaginated get_search_person_paginated(query, language, page, include_adult, region)
-Search People
+> models::PersonPage search_person(query, include_adult, language, page)
+Person
 
-Search for people.
+Search for people by their name and also known as names.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**query** | **String** | Pass a text query to search. This value should be URI encoded. | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
-**include_adult** | **bool** | Choose whether to inlcude adult (pornography) content in the results. |  | [default to false]
-**region** | **String** | Specify a ISO 3166-1 code to filter release dates. |  | 
+**query** | **String** |  | [required] |
+**include_adult** | Option<**bool**> |  |  |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::PersonPaginated**](PersonPaginated.md)
+[**models::PersonPage**](PersonPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -212,30 +212,32 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_search_tv_paginated
+## search_tv
 
-> crate::models::TvPaginated get_search_tv_paginated(query, first_air_date_year, language, page)
-Search TV Shows
+> models::TvPage search_tv(query, first_air_date_year, include_adult, language, page, year)
+TV
 
-Search for a TV show.
+Search for TV shows by their original, translated and also known as names.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**query** | **String** | Pass a text query to search. This value should be URI encoded. | Required | 
-**first_air_date_year** | **i32** |  |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**query** | **String** |  | [required] |
+**first_air_date_year** | Option<**i32**> | Search only the first air date. Valid values are: 1000..9999 |  |
+**include_adult** | Option<**bool**> |  |  |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**year** | Option<**i32**> | Search the first air date and all episode air dates. Valid values are: 1000..9999 |  |
 
 ### Return type
 
-[**crate::models::TvPaginated**](TvPaginated.md)
+[**models::TvPage**](TvPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 

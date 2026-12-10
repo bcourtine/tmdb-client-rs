@@ -4,14 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
-**author** | **String** |  | [optional] 
-**content** | **String** |  | [optional] 
-**iso_639_1** | **String** |  | [optional] 
-**media_id** | **i32** |  | [optional] 
-**media_title** | **String** |  | [optional] 
-**media_type** | **String** |  | [optional] 
-**url** | **String** |  | [optional] 
+**author** | Option<**String**> |  | [optional]
+**author_details** | Option<[**models::ReviewAuthor**](ReviewAuthor.md)> |  | [optional]
+**content** | Option<**String**> |  | [optional]
+**created_at** | Option<**String**> |  | [optional]
+**id** | Option<**String**> |  | [optional]
+**updated_at** | Option<**String**> |  | [optional]
+**url** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

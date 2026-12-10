@@ -1,13 +1,18 @@
-use chrono::NaiveDate;
+use crate::files::models::{
+    CollectionExportedId, KeywordExportedId, MovieExportedId, PersonExportedId,
+    ProductionCompanyExportedId, TvNetworkExportedId, TvSeriesExportedId,
+};
 use crate::Error;
+use chrono::NaiveDate;
 use flate2::read::GzDecoder;
-use crate::files::models::{ProductionCompanyExportedId, KeywordExportedId, TvNetworkExportedId, CollectionExportedId, PersonExportedId, TvSeriesExportedId, MovieExportedId};
 use std::io::BufReader;
 
 const EXPORT_BASE_URL: &str = "http://files.tmdb.org/p/exports";
 const EXPORT_DATE_FORMAT: &str = "%m_%d_%Y";
 
-pub fn get_production_company_ids(export_date: NaiveDate) -> Result<Vec<ProductionCompanyExportedId>, Error> {
+pub fn get_production_company_ids(
+    export_date: NaiveDate,
+) -> Result<Vec<ProductionCompanyExportedId>, Error> {
     get_ids("production_company", export_date)
 }
 
@@ -36,11 +41,12 @@ pub fn get_movie_ids(export_date: NaiveDate) -> Result<Vec<MovieExportedId>, Err
 }
 
 pub fn get_ids<T>(export_type: impl AsRef<str>, export_date: NaiveDate) -> Result<Vec<T>, Error>
-    where T: serde::de::DeserializeOwned {
-
+where
+    T: serde::de::DeserializeOwned,
+{
     let file_date = export_date.format(EXPORT_DATE_FORMAT);
     let file_name = format!("{}_ids_{}.json.gz", export_type.as_ref(), file_date);
-    let url = format!("{}/{}", EXPORT_BASE_URL, &file_name);
+    let url = format!("{}/{}", EXPORT_BASE_URL, file_name);
 
     let response = reqwest::blocking::get(&url)?;
     let response_buffered = BufReader::new(response);

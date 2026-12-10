@@ -1,35 +1,38 @@
-# TrendingApi
+# \TrendingApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_trending_paginated**](TrendingApi.md#get_trending_paginated) | **get** /trending/{media_type}/{time_window} | Get Trending
+[**trending_all**](TrendingApi.md#trending_all) | **GET** /3/trending/all/{time_window} | All
+[**trending_movies**](TrendingApi.md#trending_movies) | **GET** /3/trending/movie/{time_window} | Movies
+[**trending_people**](TrendingApi.md#trending_people) | **GET** /3/trending/person/{time_window} | People
+[**trending_tv**](TrendingApi.md#trending_tv) | **GET** /3/trending/tv/{time_window} | TV
 
 
 
-## get_trending_paginated
+## trending_all
 
-> crate::models::SearchMultiResultsPaginated get_trending_movies_paginated(media_type, time_window)
-Get Trending
+> models::MediaPage trending_all(time_window, language)
+All
 
-Get the daily or weekly trending items. The daily trending list tracks items over the period of a day while items have a 24 hour half life. The weekly list tracks items over a 7 day period, with a 7 day half life.
+Get the trending movies, TV shows and people.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**media_type** | [**crate::models::MediaType**](MediaType.md) | all, movie, tv, person | Required | 
-**time_window** | [**crate::models::TimeWindow**](TimeWindow.md) | day, week | Required | 
+**time_window** | **String** |  | [required] |
+**language** | Option<**String**> | `ISO-639-1`-`ISO-3166-1` code |  |
 
 ### Return type
 
-[**crate::models::SearchMultiResultsPaginated**](SearchMultiResultsPaginated.md)
+[**models::MediaPage**](MediaPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -37,3 +40,97 @@ Name | Type | Description  | Required | Notes
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## trending_movies
+
+> models::MoviePage trending_movies(time_window, language)
+Movies
+
+Get the trending movies on TMDB.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**time_window** | **String** |  | [required] |
+**language** | Option<**String**> | `ISO-639-1`-`ISO-3166-1` code |  |
+
+### Return type
+
+[**models::MoviePage**](MoviePage.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## trending_people
+
+> models::PersonPage trending_people(time_window, language)
+People
+
+Get the trending people on TMDB.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**time_window** | **String** |  | [required] |
+**language** | Option<**String**> | `ISO-639-1`-`ISO-3166-1` code |  |
+
+### Return type
+
+[**models::PersonPage**](PersonPage.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## trending_tv
+
+> models::TvPage trending_tv(time_window, language)
+TV
+
+Get the trending TV shows on TMDB.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**time_window** | **String** |  | [required] |
+**language** | Option<**String**> | `ISO-639-1`-`ISO-3166-1` code |  |
+
+### Return type
+
+[**models::TvPage**](TvPage.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

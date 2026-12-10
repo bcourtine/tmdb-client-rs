@@ -1,44 +1,46 @@
-# TVSeasonsApi
+# \TvSeasonsApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_tv_season_account_states**](TVSeasonsApi.md#get_tv_season_account_states) | **get** /tv/{tv_id}/season/{season_number}/account_states | Get Account States
-[**get_tv_season_changes**](TVSeasonsApi.md#get_tv_season_changes) | **get** /tv/season/{season_id}/changes | Get  Changes
-[**get_tv_season_credits**](TVSeasonsApi.md#get_tv_season_credits) | **get** /tv/{tv_id}/season/{season_number}/credits | Get Credits
-[**get_tv_season_details**](TVSeasonsApi.md#get_tv_season_details) | **get** /tv/{tv_id}/season/{season_number} | Get Details
-[**get_tv_season_external_ids**](TVSeasonsApi.md#get_tv_season_external_ids) | **get** /tv/{tv_id}/season/{season_number}/external_ids | Get External IDs
-[**get_tv_season_images**](TVSeasonsApi.md#get_tv_season_images) | **get** /tv/{tv_id}/season/{season_number}/images | Get Images
-[**get_tv_season_videos**](TVSeasonsApi.md#get_tv_season_videos) | **get** /tv/{tv_id}/season/{season_number}/videos | Get Videos
+[**tv_season_account_states**](TvSeasonsApi.md#tv_season_account_states) | **GET** /3/tv/{series_id}/season/{season_number}/account_states | Account States
+[**tv_season_aggregate_credits**](TvSeasonsApi.md#tv_season_aggregate_credits) | **GET** /3/tv/{series_id}/season/{season_number}/aggregate_credits | Aggregate Credits
+[**tv_season_changes_by_id**](TvSeasonsApi.md#tv_season_changes_by_id) | **GET** /3/tv/season/{season_id}/changes | Changes
+[**tv_season_credits**](TvSeasonsApi.md#tv_season_credits) | **GET** /3/tv/{series_id}/season/{season_number}/credits | Credits
+[**tv_season_details**](TvSeasonsApi.md#tv_season_details) | **GET** /3/tv/{series_id}/season/{season_number} | Details
+[**tv_season_external_ids**](TvSeasonsApi.md#tv_season_external_ids) | **GET** /3/tv/{series_id}/season/{season_number}/external_ids | External IDs
+[**tv_season_images**](TvSeasonsApi.md#tv_season_images) | **GET** /3/tv/{series_id}/season/{season_number}/images | Images
+[**tv_season_translations**](TvSeasonsApi.md#tv_season_translations) | **GET** /3/tv/{series_id}/season/{season_number}/translations | Translations
+[**tv_season_videos**](TvSeasonsApi.md#tv_season_videos) | **GET** /3/tv/{series_id}/season/{season_number}/videos | Videos
+[**tv_season_watch_providers**](TvSeasonsApi.md#tv_season_watch_providers) | **GET** /3/tv/{series_id}/season/{season_number}/watch/providers | Watch Providers
 
 
 
-## get_tv_season_account_states
+## tv_season_account_states
 
-> crate::models::EpisodeRatingList get_tv_season_account_states(tv_id, season_number, language, guest_session_id, session_id)
-Get Account States
+> models::TvSeasonAccountStates tv_season_account_states(series_id, season_number, session_id, guest_session_id)
+Account States
 
-Returns all of the user ratings for the season's episodes.
+Get the rating, watchlist and favourite status.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**tv_id** | **i32** |  | Required | 
-**season_number** | **i32** |  | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**guest_session_id** | **String** |  |  | 
-**session_id** | **String** |  |  | 
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
+**session_id** | Option<**String**> |  |  |
+**guest_session_id** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::EpisodeRatingList**](EpisodeRatingList.md)
+[**models::TvSeasonAccountStates**](TvSeasonAccountStates.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -48,30 +50,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_tv_season_changes
+## tv_season_aggregate_credits
 
-> crate::models::ChangeDetails get_tv_season_changes(season_id, start_date, end_date, page)
-Get  Changes
+> models::AggregateCredits tv_season_aggregate_credits(series_id, season_number, language)
+Aggregate Credits
 
-Get the changes for a TV season. By default only the last 24 hours are returned.  You can query up to 14 days in a single query by using the `start_date` and `end_date` query parameters.
+Get the aggregate credits (cast and crew) that have been added to a TV season.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**season_id** | **i32** |  | Required | 
-**start_date** | **String** | Filter the results with a start date. |  | 
-**end_date** | **String** | Filter the results with a end date. |  | 
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::ChangeDetails**](ChangeDetails.md)
+[**models::AggregateCredits**](AggregateCredits.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -81,29 +82,30 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_tv_season_credits
+## tv_season_changes_by_id
 
-> crate::models::Credits get_tv_season_credits(tv_id, season_number, language)
-Get Credits
+> models::Changes tv_season_changes_by_id(season_id, end_date, page, start_date)
+Changes
 
-Get the credits for TV season.
+Get the recent changes for a TV season.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**tv_id** | **i32** |  | Required | 
-**season_number** | **i32** |  | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**season_id** | **i32** |  | [required] |
+**end_date** | Option<**chrono::NaiveDate**> |  |  |
+**page** | Option<**i32**> |  |  |
+**start_date** | Option<**chrono::NaiveDate**> |  |  |
 
 ### Return type
 
-[**crate::models::Credits**](Credits.md)
+[**models::Changes**](Changes.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -113,31 +115,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_tv_season_details
+## tv_season_credits
 
-> crate::models::SeasonDetails get_tv_season_details(tv_id, season_number, include_image_language, language, append_to_response)
-Get Details
+> models::Credits tv_season_credits(series_id, season_number, language)
+Credits
 
-Get the TV season details by id.  Supports `append_to_response`. Read more about this [here](#docTextSection:JdZq8ctmcxNqyLQjp).
+
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**tv_id** | **i32** |  | Required | 
-**season_number** | **i32** |  | Required | 
-**include_image_language** | **String** | Pass a ISO 639-1 value to get additional images (cf. https://developers.themoviedb.org/3/getting-started/image-languages). |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**append_to_response** | **String** | Append requests within the same namespace to the response. |  | 
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::SeasonDetails**](SeasonDetails.md)
+[**models::Credits**](Credits.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -147,29 +147,30 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_tv_season_external_ids
+## tv_season_details
 
-> crate::models::ExternalIds get_tv_season_external_ids(tv_id, season_number, language)
-Get External IDs
+> models::TvSeasonDetails tv_season_details(series_id, season_number, append_to_response, language)
+Details
 
-Get the external ids for a TV season. We currently support the following external sources.  | **External Sources** | | -------------------- | | Freebase MID         | | Freebase ID          | | TVDB ID              | | TVRage ID            |
+Query the details of a TV season.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**tv_id** | **i32** |  | Required | 
-**season_number** | **i32** |  | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
+**append_to_response** | Option<**String**> | comma separated list of endpoints within this namespace, 20 items max |  |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::ExternalIds**](ExternalIds.md)
+[**models::TvSeasonDetails**](TvSeasonDetails.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -179,30 +180,28 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_tv_season_images
+## tv_season_external_ids
 
-> crate::models::Images get_tv_season_images(tv_id, season_number, include_image_language, language)
-Get Images
+> models::ExternalIds tv_season_external_ids(series_id, season_number)
+External IDs
 
-Get the images that belong to a TV season.  Querying images with a `language` parameter will filter the results. If you want to include a fallback language (especially useful for backdrops) you can use the `include_image_language` parameter. This should be a comma seperated value like so: `include_image_language=en,null`.
+Get a list of external IDs that have been added to a TV season.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**tv_id** | **i32** |  | Required | 
-**season_number** | **i32** |  | Required | 
-**include_image_language** | **String** | Pass a ISO 639-1 value to get additional images (cf. https://developers.themoviedb.org/3/getting-started/image-languages). |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::Images**](Images.md)
+[**models::ExternalIds**](ExternalIds.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -212,29 +211,126 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_tv_season_videos
+## tv_season_images
 
-> crate::models::VideosList get_tv_season_videos(tv_id, season_number, language)
-Get Videos
+> models::Images tv_season_images(series_id, season_number, include_image_language, language)
+Images
 
-Get the videos that have been added to a TV season.
+Get the images that belong to a TV season.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**tv_id** | **i32** |  | Required | 
-**season_number** | **i32** |  | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
+**include_image_language** | Option<**String**> | specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null` |  |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::VideosList**](VideosList.md)
+[**models::Images**](Images.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## tv_season_translations
+
+> models::Translations tv_season_translations(series_id, season_number)
+Translations
+
+Get the translations for a TV season.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
+
+### Return type
+
+[**models::Translations**](Translations.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## tv_season_videos
+
+> models::Videos tv_season_videos(series_id, season_number, include_video_language, language)
+Videos
+
+Get the videos that belong to a TV season.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
+**include_video_language** | Option<**String**> | filter the list results by language, supports more than one value by using a comma |  |
+**language** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::Videos**](Videos.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## tv_season_watch_providers
+
+> models::WatchProviderResults tv_season_watch_providers(series_id, season_number, language)
+Watch Providers
+
+Get the list of streaming providers we have for a TV season.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**series_id** | **i32** |  | [required] |
+**season_number** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::WatchProviderResults**](WatchProviderResults.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 

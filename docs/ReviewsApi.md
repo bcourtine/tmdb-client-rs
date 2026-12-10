@@ -1,32 +1,34 @@
-# ReviewsApi
+# \ReviewsApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_review_details**](ReviewsApi.md#get_review_details) | **get** /review/{review_id} | Get Details
+[**review_details**](ReviewsApi.md#review_details) | **GET** /3/review/{review_id} | Details
 
 
 
-## get_review_details
+## review_details
 
-> crate::models::Review get_review_details(review_id)
-Get Details
+> models::ReviewDetails review_details(review_id)
+Details
+
+Retrieve the details of a movie or TV show review.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**review_id** | **String** |  | Required | 
+**review_id** | **String** |  | [required] |
 
 ### Return type
 
-[**crate::models::Review**](Review.md)
+[**models::ReviewDetails**](ReviewDetails.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 

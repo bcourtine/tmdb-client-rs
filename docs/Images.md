@@ -4,11 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **i32** |  | [optional] 
-**backdrops** | [**Vec<crate::models::Image>**](Image.md) |  | [optional] 
-**posters** | [**Vec<crate::models::Image>**](Image.md) |  | [optional] 
-**logos** | [**Vec<crate::models::Image>**](Image.md) |  | [optional] 
-**profiles** | [**Vec<crate::models::Image>**](Image.md) |  | [optional] 
+**id** | Option<**i32**> |  | [optional]
+**backdrops** | Option<[**Vec<models::Image>**](Image.md)> |  | [optional]
+**posters** | Option<[**Vec<models::Image>**](Image.md)> |  | [optional]
+**logos** | Option<[**Vec<models::Image>**](Image.md)> |  | [optional]
+**profiles** | Option<[**Vec<models::Image>**](Image.md)> |  | [optional]
+**stills** | Option<[**Vec<models::Image>**](Image.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

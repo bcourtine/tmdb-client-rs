@@ -1,3 +1,6 @@
 /target/
 **/*.rs.bk
 Cargo.lock
+
+# openapi-generator jar (downloaded by openapi/generate.sh)
+/openapi/.generator/

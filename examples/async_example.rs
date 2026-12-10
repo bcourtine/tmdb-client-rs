@@ -1,97 +1,66 @@
-//! Example of using the async TMDB API client
+//! Example of using the async TMDB API client.
 //!
 //! Run with:
 //! ```bash
 //! export TMDB_API_KEY="your_api_key_here"
-//! cargo run --example async_example --features async
+//! cargo run --example async_example --no-default-features --features "async,native-tls"
 //! ```
 
 #[cfg(feature = "async")]
-use tmdb_client::async_apis::AsyncAPIClient;
-#[cfg(feature = "async")]
-use tmdb_client::Error;
-
-#[cfg(feature = "async")]
 #[tokio::main]
-async fn main() -> Result<(), Error> {
-    // Initialize the async client from environment variable
-    let client = AsyncAPIClient::new_from_env();
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use tmdb_client::async_apis::configuration::Configuration;
+    use tmdb_client::async_apis::movies_api::{movie_details, movie_popular_list, MovieDetailsParams, MoviePopularListParams};
+    use tmdb_client::async_apis::search_api::{search_movie, SearchMovieParams};
 
-    println!("🎬 TMDB Async API Client Example\n");
+    // Reads the TMDB_API_KEY environment variable.
+    let configuration = Configuration::from_env();
 
-    // Example 1: Get popular movies
-    println!("📊 Fetching popular movies...");
-    let popular = client
-        .movies_api()
-        .get_movie_popular_paginated(None, Some(1), None)
-        .await?;
-
-    if let Some(ref results) = popular.results {
-        println!("✓ Found {} popular movies on page 1", results.len());
-        if let Some(first_movie) = results.first() {
-            println!(
-                "  Top movie: {}",
-                first_movie.title.as_ref().unwrap_or(&"Unknown".to_string())
-            );
-        }
+    // Popular movies.
+    let popular = movie_popular_list(&configuration, MoviePopularListParams { page: Some(1), ..Default::default() }).await?;
+    let results = popular.results.unwrap_or_default();
+    println!("{} popular movies on page 1", results.len());
+    if let Some(first) = results.first() {
+        println!("  Top movie: {}", first.title.as_deref().unwrap_or("Unknown"));
     }
-    println!();
 
-    // Example 2: Get specific movie details (Fight Club - ID: 550)
-    println!("🎥 Fetching movie details for Fight Club (ID: 550)...");
-    let movie = client
-        .movies_api()
-        .get_movie_details(550, None, None, None)
-        .await?;
-
-    println!("✓ Title: {}", movie.title.unwrap_or_default());
-    println!("  Overview: {}", movie.overview.unwrap_or_default().chars().take(100).collect::<String>());
-    println!("  Release date: {}", movie.release_date.unwrap_or_default());
-    println!("  Rating: {}", movie.vote_average.unwrap_or(0.0));
-    println!();
-
-    // Example 3: Search for movies
-    println!("🔍 Searching for 'Inception'...");
-    let search_results = client
-        .search_api()
-        .get_search_movie_paginated("Inception", None, None, None, None, None, None)
-        .await?;
-
-    if let Some(ref results) = search_results.results {
-        println!("✓ Found {} results", results.len());
-        for (i, movie) in results.iter().take(5).enumerate() {
-            let title = movie.title.as_ref().map(|s| s.as_str()).unwrap_or("Unknown");
-            println!("  {}. {}", i + 1, title);
-        }
+    // Details of Fight Club, with its credits and videos in the same request.
+    let movie = movie_details(
+        &configuration,
+        MovieDetailsParams { movie_id: 550, append_to_response: Some("credits,videos".to_string()), ..Default::default() },
+    )
+    .await?;
+    println!("\n{} ({})", movie.title.unwrap_or_default(), movie.release_date.unwrap_or_default());
+    println!("  Rating: {}", movie.vote_average.unwrap_or_default());
+    let cast = movie.credits.and_then(|c| c.cast).unwrap_or_default();
+    for actor in cast.iter().take(3) {
+        println!("  {} as {}", actor.name.as_deref().unwrap_or("?"), actor.character.as_deref().unwrap_or("?"));
     }
-    println!();
 
-    // Example 4: Concurrent requests (demonstrating async power)
-    println!("⚡ Fetching multiple movie details concurrently...");
-    let movie_ids = vec![550, 13, 680]; // Fight Club, Forrest Gump, Pulp Fiction
+    // Search.
+    let search = search_movie(&configuration, SearchMovieParams { query: "Inception".to_string(), ..Default::default() }).await?;
+    println!("\nSearch 'Inception':");
+    for movie in search.results.unwrap_or_default().iter().take(5) {
+        println!("  - {}", movie.title.as_deref().unwrap_or("Unknown"));
+    }
 
-    let futures: Vec<_> = movie_ids
-        .iter()
-        .map(|&id| client.movies_api().get_movie_details(id, None, None, None))
-        .collect();
-
-    let movies = futures::future::join_all(futures).await;
-
-    println!("✓ Fetched {} movies concurrently:", movies.len());
-    for movie_result in movies {
-        match movie_result {
+    // Concurrent requests: Fight Club, Forrest Gump, Pulp Fiction.
+    let futures = [550, 13, 680].map(|movie_id| {
+        movie_details(&configuration, MovieDetailsParams { movie_id, ..Default::default() })
+    });
+    println!("\nFetched concurrently:");
+    for movie in futures::future::join_all(futures).await {
+        match movie {
             Ok(movie) => println!("  - {}", movie.title.unwrap_or_default()),
-            Err(e) => println!("  - Error: {}", e),
+            Err(e) => println!("  - Error: {e}"),
         }
     }
-
-    println!("\n✅ All examples completed successfully!");
     Ok(())
 }
 
 #[cfg(not(feature = "async"))]
 fn main() {
-    eprintln!("This example requires the 'async' feature to be enabled.");
+    eprintln!("This example requires the 'async' feature.");
     eprintln!("Run with: cargo run --example async_example --features async");
     std::process::exit(1);
 }

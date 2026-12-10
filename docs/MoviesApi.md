@@ -1,58 +1,218 @@
-# MoviesApi
+# \MoviesApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_movie_rating**](MoviesApi.md#delete_movie_rating) | **delete** /movie/{movie_id}/rating | Delete Rating
-[**get_movie_account_states**](MoviesApi.md#get_movie_account_states) | **get** /movie/{movie_id}/account_states | Get Account States
-[**get_movie_alternative_titles_list**](MoviesApi.md#get_movie_alternative_titles_list) | **get** /movie/{movie_id}/alternative_titles | Get Alternative Titles
-[**get_movie_changes_list**](MoviesApi.md#get_movie_changes_list) | **get** /movie/{movie_id}/changes | Get Changes
-[**get_movie_credits**](MoviesApi.md#get_movie_credits) | **get** /movie/{movie_id}/credits | Get Credits
-[**get_movie_details**](MoviesApi.md#get_movie_details) | **get** /movie/{movie_id} | Get Details
-[**get_movie_external_ids**](MoviesApi.md#get_movie_external_ids) | **get** /movie/{movie_id}/external_ids | Get External IDs
-[**get_movie_images**](MoviesApi.md#get_movie_images) | **get** /movie/{movie_id}/images | Get Images
-[**get_movie_keywords_list**](MoviesApi.md#get_movie_keywords_list) | **get** /movie/{movie_id}/keywords | Get Keywords
-[**get_movie_latest_details**](MoviesApi.md#get_movie_latest_details) | **get** /movie/latest | Get Latest
-[**get_movie_lists_paginated**](MoviesApi.md#get_movie_lists_paginated) | **get** /movie/{movie_id}/lists | Get Lists
-[**get_movie_now_playing_paginated**](MoviesApi.md#get_movie_now_playing_paginated) | **get** /movie/now_playing | Get Now Playing
-[**get_movie_popular_paginated**](MoviesApi.md#get_movie_popular_paginated) | **get** /movie/popular | Get Popular
-[**get_movie_recommendations_paginated**](MoviesApi.md#get_movie_recommendations_paginated) | **get** /movie/{movie_id}/recommendations | Get Recommendations
-[**get_movie_release_dates**](MoviesApi.md#get_movie_release_dates) | **get** /movie/{movie_id}/release_dates | Get Release Dates
-[**get_movie_reviews_paginated**](MoviesApi.md#get_movie_reviews_paginated) | **get** /movie/{movie_id}/reviews | Get Reviews
-[**get_movie_similar_paginated**](MoviesApi.md#get_movie_similar_paginated) | **get** /movie/{movie_id}/similar | Get Similar Movies
-[**get_movie_top_rated_paginated**](MoviesApi.md#get_movie_top_rated_paginated) | **get** /movie/top_rated | Get Top Rated
-[**get_movie_translations_list**](MoviesApi.md#get_movie_translations_list) | **get** /movie/{movie_id}/translations | Get Translations
-[**get_movie_upcoming_paginated**](MoviesApi.md#get_movie_upcoming_paginated) | **get** /movie/upcoming | Get Upcoming
-[**get_movie_videos_list**](MoviesApi.md#get_movie_videos_list) | **get** /movie/{movie_id}/videos | Get Videos
-[**post_movie_rating**](MoviesApi.md#post_movie_rating) | **post** /movie/{movie_id}/rating | Rate Movie
+[**movie_account_states**](MoviesApi.md#movie_account_states) | **GET** /3/movie/{movie_id}/account_states | Account States
+[**movie_add_rating**](MoviesApi.md#movie_add_rating) | **POST** /3/movie/{movie_id}/rating | Add Rating
+[**movie_alternative_titles**](MoviesApi.md#movie_alternative_titles) | **GET** /3/movie/{movie_id}/alternative_titles | Alternative Titles
+[**movie_changes**](MoviesApi.md#movie_changes) | **GET** /3/movie/{movie_id}/changes | Changes
+[**movie_credits**](MoviesApi.md#movie_credits) | **GET** /3/movie/{movie_id}/credits | Credits
+[**movie_delete_rating**](MoviesApi.md#movie_delete_rating) | **DELETE** /3/movie/{movie_id}/rating | Delete Rating
+[**movie_details**](MoviesApi.md#movie_details) | **GET** /3/movie/{movie_id} | Details
+[**movie_external_ids**](MoviesApi.md#movie_external_ids) | **GET** /3/movie/{movie_id}/external_ids | External IDs
+[**movie_images**](MoviesApi.md#movie_images) | **GET** /3/movie/{movie_id}/images | Images
+[**movie_keywords**](MoviesApi.md#movie_keywords) | **GET** /3/movie/{movie_id}/keywords | Keywords
+[**movie_latest_id**](MoviesApi.md#movie_latest_id) | **GET** /3/movie/latest | Latest
+[**movie_lists**](MoviesApi.md#movie_lists) | **GET** /3/movie/{movie_id}/lists | Lists
+[**movie_now_playing_list**](MoviesApi.md#movie_now_playing_list) | **GET** /3/movie/now_playing | Now Playing
+[**movie_popular_list**](MoviesApi.md#movie_popular_list) | **GET** /3/movie/popular | Popular
+[**movie_recommendations**](MoviesApi.md#movie_recommendations) | **GET** /3/movie/{movie_id}/recommendations | Recommendations
+[**movie_release_dates**](MoviesApi.md#movie_release_dates) | **GET** /3/movie/{movie_id}/release_dates | Release Dates
+[**movie_reviews**](MoviesApi.md#movie_reviews) | **GET** /3/movie/{movie_id}/reviews | Reviews
+[**movie_similar**](MoviesApi.md#movie_similar) | **GET** /3/movie/{movie_id}/similar | Similar
+[**movie_top_rated_list**](MoviesApi.md#movie_top_rated_list) | **GET** /3/movie/top_rated | Top Rated
+[**movie_translations**](MoviesApi.md#movie_translations) | **GET** /3/movie/{movie_id}/translations | Translations
+[**movie_upcoming_list**](MoviesApi.md#movie_upcoming_list) | **GET** /3/movie/upcoming | Upcoming
+[**movie_videos**](MoviesApi.md#movie_videos) | **GET** /3/movie/{movie_id}/videos | Videos
+[**movie_watch_providers**](MoviesApi.md#movie_watch_providers) | **GET** /3/movie/{movie_id}/watch/providers | Watch Providers
 
 
 
-## delete_movie_rating
+## movie_account_states
 
-> crate::models::StatusCodeMessage delete_movie_rating(movie_id, content_type, guest_session_id, session_id)
+> models::AccountStates movie_account_states(movie_id, session_id, guest_session_id)
+Account States
+
+Get the rating, watchlist and favourite status of an account.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**movie_id** | **i32** |  | [required] |
+**session_id** | Option<**String**> |  |  |
+**guest_session_id** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::AccountStates**](AccountStates.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## movie_add_rating
+
+> models::StatusResponse movie_add_rating(movie_id, rating_body, guest_session_id, session_id)
+Add Rating
+
+Rate a movie and save it to your rated list.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**movie_id** | **i32** |  | [required] |
+**rating_body** | [**RatingBody**](RatingBody.md) |  | [required] |
+**guest_session_id** | Option<**String**> |  |  |
+**session_id** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::StatusResponse**](StatusResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## movie_alternative_titles
+
+> models::MovieAlternativeTitles movie_alternative_titles(movie_id, country)
+Alternative Titles
+
+Get the alternative titles for a movie.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**movie_id** | **i32** |  | [required] |
+**country** | Option<**String**> | specify a ISO-3166-1 value to filter the results |  |
+
+### Return type
+
+[**models::MovieAlternativeTitles**](MovieAlternativeTitles.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## movie_changes
+
+> models::Changes movie_changes(movie_id, end_date, page, start_date)
+Changes
+
+Get the recent changes for a movie.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**movie_id** | **i32** |  | [required] |
+**end_date** | Option<**chrono::NaiveDate**> |  |  |
+**page** | Option<**i32**> |  |  |
+**start_date** | Option<**chrono::NaiveDate**> |  |  |
+
+### Return type
+
+[**models::Changes**](Changes.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## movie_credits
+
+> models::Credits movie_credits(movie_id, language)
+Credits
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**movie_id** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::Credits**](Credits.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## movie_delete_rating
+
+> models::StatusResponse movie_delete_rating(movie_id, guest_session_id, session_id)
 Delete Rating
 
-Remove your rating for a movie.  A valid session or guest session ID is required. You can read more about how this works [here](#docTextSection:NSZtgz7zptsiLYxXZ).
+Delete a user rating.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**content_type** | **String** |  | Required | [default to application/json;charset=utf-8]
-**guest_session_id** | **String** |  |  | 
-**session_id** | **String** |  |  | 
+**movie_id** | **i32** |  | [required] |
+**guest_session_id** | Option<**String**> |  |  |
+**session_id** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::StatusCodeMessage**](StatusCodeMessage.md)
+[**models::StatusResponse**](StatusResponse.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -62,29 +222,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_account_states
+## movie_details
 
-> crate::models::AccountStates get_movie_account_states(movie_id, session_id, guest_session_id)
-Get Account States
+> models::MovieDetails movie_details(movie_id, append_to_response, language)
+Details
 
-Grab the following account states for a session:  - Movie rating - If it belongs to your watchlist - If it belongs to your favourite list
+Get the top level details of a movie by ID.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **String** |  | Required | 
-**session_id** | **String** |  |  | 
-**guest_session_id** | **String** |  |  | 
+**movie_id** | **i32** |  | [required] |
+**append_to_response** | Option<**String**> | comma separated list of endpoints within this namespace, 20 items max |  |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::AccountStates**](AccountStates.md)
+[**models::MovieDetails**](MovieDetails.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -94,28 +254,27 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_alternative_titles_list
+## movie_external_ids
 
-> crate::models::AlternativeTitlesList get_movie_alternative_titles_list(movie_id, country)
-Get Alternative Titles
+> models::ExternalIds movie_external_ids(movie_id)
+External IDs
 
-Get all of the alternative titles for a movie.
+
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**country** | **String** |  |  | 
+**movie_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::MovieAlternativeTitlesList**](MovieAlternativeTitlesList.md)
+[**models::ExternalIds**](ExternalIds.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -125,30 +284,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_changes_list
+## movie_images
 
-> crate::models::ChangeDetails get_movie_changes_list(movie_id, start_date, end_date, page)
-Get Changes
+> models::Images movie_images(movie_id, include_image_language, language)
+Images
 
-Get the changes for a movie. By default only the last 24 hours are returned.  You can query up to 14 days in a single query by using the `start_date` and `end_date` query parameters.
+Get the images that belong to a movie.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **String** |  | Required | 
-**start_date** | **String** | Filter the results with a start date. |  | 
-**end_date** | **String** | Filter the results with a end date. |  | 
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**movie_id** | **i32** |  | [required] |
+**include_image_language** | Option<**String**> | specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null` |  |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::ChangeDetails**](ChangeDetails.md)
+[**models::Images**](Images.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -158,27 +316,27 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_credits
+## movie_keywords
 
-> crate::models::Credits get_movie_credits(movie_id)
-Get Credits
+> models::MovieKeywords movie_keywords(movie_id)
+Keywords
 
-Get the cast and crew for a movie.
+
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
+**movie_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::Credits**](Credits.md)
+[**models::MovieKeywords**](MovieKeywords.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -188,30 +346,24 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_details
+## movie_latest_id
 
-> crate::models::MovieDetails get_movie_details(movie_id, include_image_language, language, append_to_response)
-Get Details
+> models::MovieDetails movie_latest_id()
+Latest
 
-Get the primary information about a movie.  Supports `append_to_response`. Read more about this [here](#docTextSection:JdZq8ctmcxNqyLQjp).
+Get the newest movie ID.
 
 ### Parameters
 
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**include_image_language** | **String** | Pass a ISO 639-1 value to get additional images (cf. https://developers.themoviedb.org/3/getting-started/image-languages). |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**append_to_response** | **String** | Append requests within the same namespace to the response. |  | 
+This endpoint does not need any parameter.
 
 ### Return type
 
-[**crate::models::MovieDetails**](MovieDetails.md)
+[**models::MovieDetails**](MovieDetails.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -221,27 +373,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_external_ids
+## movie_lists
 
-> crate::models::ExternalIds get_movie_external_ids(movie_id)
-Get External IDs
+> models::ListPage movie_lists(movie_id, language, page)
+Lists
 
-Get the external ids for a movie.
+Get the lists that a movie has been added to.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
+**movie_id** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::ExternalIds**](ExternalIds.md)
+[**models::ListPage**](ListPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -251,29 +405,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_images
+## movie_now_playing_list
 
-> crate::models::Images get_movie_images(movie_id, include_image_language, language)
-Get Images
+> models::MoviePage movie_now_playing_list(language, page, region)
+Now Playing
 
-Get the images that belong to a movie.  Querying images with a `language` parameter will filter the results. If you want to include a fallback language (especially useful for backdrops) you can use the `include_image_language` parameter. This should be a comma seperated value like so: `include_image_language=en,null`.
+Get a list of movies that are currently in theatres.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**include_image_language** | **String** | Pass a ISO 639-1 value to get additional images (cf. https://developers.themoviedb.org/3/getting-started/image-languages). |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**region** | Option<**String**> | ISO-3166-1 code |  |
 
 ### Return type
 
-[**crate::models::Images**](Images.md)
+[**models::MoviePage**](MoviePage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -283,28 +437,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_keywords_list
+## movie_popular_list
 
-> crate::models::KeywordsList get_movie_keywords_list(movie_id, api_key)
-Get Keywords
+> models::MoviePage movie_popular_list(language, page, region)
+Popular
 
-Get the keywords that have been added to a movie.
+Get a list of movies ordered by popularity.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**api_key** | **String** |  |  | 
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**region** | Option<**String**> | ISO-3166-1 code |  |
 
 ### Return type
 
-[**crate::models::KeywordsList**](KeywordsList.md)
+[**models::MoviePage**](MoviePage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -314,27 +469,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_latest_details
+## movie_recommendations
 
-> crate::models::MovieDetails get_movie_latest_details(language)
-Get Latest
+> models::MoviePage movie_recommendations(movie_id, language, page)
+Recommendations
 
-Get the most newly created movie. This is a live response and will continuously change.
+
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**movie_id** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::MovieDetails**](MovieDetails.md)
+[**models::MoviePage**](MoviePage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -344,30 +501,27 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_lists_paginated
+## movie_release_dates
 
-> crate::models::ListsPaginated get_movie_lists_paginated(movie_id, api_key, language, page)
-Get Lists
+> models::MovieReleaseDates movie_release_dates(movie_id)
+Release Dates
 
-Get a list of lists that this movie belongs to.
+Get the release dates and certifications for a movie.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**api_key** | **String** |  |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**movie_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::ListsPaginated**](ListsPaginated.md)
+[**models::MovieReleaseDates**](MovieReleaseDates.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -377,138 +531,10 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_now_playing_paginated
+## movie_reviews
 
-> crate::models::MoviePaginated get_movie_now_playing_paginated(language, page, region)
-Get Now Playing
-
-Get a list of movies in theatres. This is a release type query that looks for all movies that have a release type of 2 or 3 within the specified date range.  You can optionally specify a `region` prameter which will narrow the search to only look for theatrical release dates within the specified country.
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
-**region** | **String** | Specify a ISO 3166-1 code to filter release dates. |  | 
-
-### Return type
-
-[**crate::models::MoviePaginated**](MoviePaginated.md)
-
-### Authorization
-
-[api_key](../README.md#api_key)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## get_movie_popular_paginated
-
-> crate::models::MoviePaginated get_movie_popular_paginated(language, page, region)
-Get Popular
-
-Get a list of the current popular movies on TMDb. This list updates daily.
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
-**region** | **String** | Specify a ISO 3166-1 code to filter release dates. |  | 
-
-### Return type
-
-[**crate::models::MoviePaginated**](MoviePaginated.md)
-
-### Authorization
-
-[api_key](../README.md#api_key)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## get_movie_recommendations_paginated
-
-> crate::models::MoviePaginated get_movie_recommendations_paginated(movie_id, api_key, language, page)
-Get Recommendations
-
-Get a list of recommended movies for a movie.
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**api_key** | **String** |  |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
-
-### Return type
-
-[**crate::models::MoviePaginated**](MoviePaginated.md)
-
-### Authorization
-
-[api_key](../README.md#api_key)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## get_movie_release_dates
-
-> crate::models::ReleaseDatesList get_movie_release_dates(movie_id, api_key)
-Get Release Dates
-
-Get the release date along with the certification for a movie.  Release dates support different types:  1. Premiere 2. Theatrical (limited) 3. Theatrical 4. Digital 5. Physical 6. TV
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**api_key** | **String** |  |  | 
-
-### Return type
-
-[**crate::models::ReleaseDatesList**](ReleaseDatesList.md)
-
-### Authorization
-
-[api_key](../README.md#api_key)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## get_movie_reviews_paginated
-
-> crate::models::ReviewsPaginated get_movie_reviews_paginated(movie_id, api_key, language, page)
-Get Reviews
+> models::ReviewPage movie_reviews(movie_id, language, page)
+Reviews
 
 Get the user reviews for a movie.
 
@@ -517,18 +543,17 @@ Get the user reviews for a movie.
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**api_key** | **String** |  |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**movie_id** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::ReviewsPaginated**](ReviewsPaginated.md)
+[**models::ReviewPage**](ReviewPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -538,30 +563,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_similar_paginated
+## movie_similar
 
-> crate::models::MoviePaginated get_movie_similar_paginated(movie_id, api_key, language, page)
-Get Similar Movies
+> models::MoviePage movie_similar(movie_id, language, page)
+Similar
 
-Get a list of similar movies. This is **not** the same as the \"Recommendation\" system you see on the website.  These items are assembled by looking at keywords and genres.
+Get the similar movies based on genres and keywords.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**api_key** | **String** |  |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
+**movie_id** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::MoviePaginated**](MoviePaginated.md)
+[**models::MoviePage**](MoviePage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -571,29 +595,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_top_rated_paginated
+## movie_top_rated_list
 
-> crate::models::MoviePaginated get_movie_top_rated_paginated(language, page, region)
-Get Top Rated
+> models::MoviePage movie_top_rated_list(language, page, region)
+Top Rated
 
-Get the top rated movies on TMDb.
+Get a list of movies ordered by rating.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
-**region** | **String** | Specify a ISO 3166-1 code to filter release dates. |  | 
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**region** | Option<**String**> | ISO-3166-1 code |  |
 
 ### Return type
 
-[**crate::models::MoviePaginated**](MoviePaginated.md)
+[**models::MoviePage**](MoviePage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -603,28 +627,27 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_translations_list
+## movie_translations
 
-> crate::models::TranslationsList get_movie_translations_list(movie_id, api_key)
-Get Translations
+> models::Translations movie_translations(movie_id)
+Translations
 
-Get a list of translations that have been created for a movie.
+Get the translations for a movie.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**api_key** | **String** |  |  | 
+**movie_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::TranslationsList**](TranslationsList.md)
+[**models::Translations**](Translations.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -634,29 +657,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_upcoming_paginated
+## movie_upcoming_list
 
-> crate::models::MoviePaginated get_movie_upcoming_paginated(language, page, region)
-Get Upcoming
+> models::MoviePage movie_upcoming_list(language, page, region)
+Upcoming
 
-Get a list of upcoming movies in theatres. This is a release type query that looks for all movies that have a release type of 2 or 3 within the specified date range.  You can optionally specify a `region` prameter which will narrow the search to only look for theatrical release dates within the specified country.
+Get a list of movies that are being released soon.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
-**page** | **i32** | Specify which page to query. |  | [default to 1]
-**region** | **String** | Specify a ISO 3166-1 code to filter release dates. |  | 
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**region** | Option<**String**> | ISO-3166-1 code |  |
 
 ### Return type
 
-[**crate::models::MoviePaginated**](MoviePaginated.md)
+[**models::MoviePage**](MoviePage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -666,29 +689,28 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_movie_videos_list
+## movie_videos
 
-> crate::models::VideosList get_movie_videos_list(movie_id, api_key, language)
-Get Videos
+> models::Videos movie_videos(movie_id, language)
+Videos
 
-Get the videos that have been added to a movie.
+
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **String** |  | Required | 
-**api_key** | **String** |  |  | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**movie_id** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::VideosList**](VideosList.md)
+[**models::Videos**](Videos.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -698,35 +720,31 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## post_movie_rating
+## movie_watch_providers
 
-> crate::models::StatusCodeMessage post_movie_rating(movie_id, content_type, guest_session_id, session_id, body)
-Rate Movie
+> models::WatchProviderResults movie_watch_providers(movie_id)
+Watch Providers
 
-Rate a movie.  A valid session or guest session ID is required. You can read more about how this works [here](#docTextSection:NSZtgz7zptsiLYxXZ).
+Get the list of streaming providers we have for a movie.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**movie_id** | **i32** |  | Required | 
-**content_type** | **String** |  | Required | [default to application/json;charset=utf-8]
-**guest_session_id** | **String** |  |  | 
-**session_id** | **String** |  |  | 
-**body** | [**ValueBody**](ValueBody.md) |  |  | 
+**movie_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::StatusCodeMessage**](StatusCodeMessage.md)
+[**models::WatchProviderResults**](WatchProviderResults.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

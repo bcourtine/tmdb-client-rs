@@ -4,14 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
-**iso_639_1** | **String** |  | [optional] 
-**iso_3166_1** | **String** |  | [optional] 
-**key** | **String** |  | [optional] 
-**name** | **String** |  | [optional] 
-**site** | **String** |  | [optional] 
-**size** | **i32** |  | [optional] 
-**_type** | **String** |  | [optional] 
+**iso_639_1** | Option<**String**> |  | [optional]
+**iso_3166_1** | Option<**String**> |  | [optional]
+**name** | Option<**String**> |  | [optional]
+**key** | Option<**String**> |  | [optional]
+**site** | Option<**String**> |  | [optional]
+**size** | Option<**i32**> |  | [optional]
+**r#type** | Option<**String**> |  | [optional]
+**official** | Option<**bool**> |  | [optional]
+**published_at** | Option<**String**> |  | [optional]
+**id** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

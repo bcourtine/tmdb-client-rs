@@ -1,34 +1,35 @@
-# CreditsApi
+# \CreditsApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_credit_details**](CreditsApi.md#get_credit_details) | **get** /credit/{credit_id} | Get Details
+[**credit_details**](CreditsApi.md#credit_details) | **GET** /3/credit/{credit_id} | Details
 
 
 
-## get_credit_details
+## credit_details
 
-> crate::models::Credit get_credit_details(credit_id)
-Get Details
+> models::CreditDetails credit_details(credit_id, language)
+Details
 
-Get a movie or TV credit details by id.
+Get a movie or TV credit details by ID.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**credit_id** | **String** |  | Required | 
+**credit_id** | **String** |  | [required] |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::Credit**](Credit.md)
+[**models::CreditDetails**](CreditDetails.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 

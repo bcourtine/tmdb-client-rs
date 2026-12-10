@@ -1,54 +1,25 @@
-# AuthenticationApi
+# \AuthenticationApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**delete_authentication_session**](AuthenticationApi.md#delete_authentication_session) | **delete** /authentication/session | Delete Session
-[**get_new_authentication_guest_session**](AuthenticationApi.md#get_new_authentication_guest_session) | **get** /authentication/guest_session/new | Create Guest Session
-[**get_new_authentication_session**](AuthenticationApi.md#get_new_authentication_session) | **get** /authentication/session/new | Create Session
-[**get_new_authentication_token**](AuthenticationApi.md#get_new_authentication_token) | **get** /authentication/token/new | Create Request Token
-[**get_validate_authentication_token_with_login**](AuthenticationApi.md#get_validate_authentication_token_with_login) | **get** /authentication/token/validate_with_login | Validate Request Token
-[**post_authentication_session_convert4**](AuthenticationApi.md#post_authentication_session_convert4) | **post** /authentication/session/convert/4 | Create Session (from v4 access token)
+[**authentication_create_guest_session**](AuthenticationApi.md#authentication_create_guest_session) | **GET** /3/authentication/guest_session/new | Create Guest Session
+[**authentication_create_request_token**](AuthenticationApi.md#authentication_create_request_token) | **GET** /3/authentication/token/new | Create Request Token
+[**authentication_create_session**](AuthenticationApi.md#authentication_create_session) | **POST** /3/authentication/session/new | Create Session
+[**authentication_create_session_from_login**](AuthenticationApi.md#authentication_create_session_from_login) | **POST** /3/authentication/token/validate_with_login | Create Session (with login)
+[**authentication_create_session_from_v4_token**](AuthenticationApi.md#authentication_create_session_from_v4_token) | **POST** /3/authentication/session/convert/4 | Create Session (from v4 token)
+[**authentication_delete_session**](AuthenticationApi.md#authentication_delete_session) | **DELETE** /3/authentication/session | Delete Session
+[**authentication_validate_key**](AuthenticationApi.md#authentication_validate_key) | **GET** /3/authentication | Validate Key
 
 
 
-## delete_authentication_session
+## authentication_create_guest_session
 
-> crate::models::SuccessResponse delete_authentication_session(session_id)
-Delete Session
-
-If you would like to delete (or \"logout\") from a session, call this method with a valid session ID.
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**session_id** | **String** |  | Required | 
-
-### Return type
-
-[**crate::models::SuccessResponse**](SuccessResponse.md)
-
-### Authorization
-
-[api_key](../README.md#api_key)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## get_new_authentication_guest_session
-
-> crate::models::GuestSessionResponse get_new_authentication_guest_session()
+> models::AuthenticationCreateGuestSession authentication_create_guest_session()
 Create Guest Session
 
-This method will let you create a new guest session. Guest sessions are a type of session that will let a user rate movies and TV shows but not require them to have a TMDb user account. More information about user authentication can be found [here](#docTextSection:NSZtgz7zptsiLYxXZ).  Please note, you should only generate a single guest session per user (or device) as you will be able to attach the ratings to a TMDb user account in the future. There is also IP limits in place so you should always make sure it's the end user doing the guest session actions.  If a guest session is not used for the first time within 24 hours, it will be automatically deleted.
+
 
 ### Parameters
 
@@ -56,11 +27,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**crate::models::GuestSessionResponse**](GuestSessionResponse.md)
+[**models::AuthenticationCreateGuestSession**](AuthenticationCreateGuestSession.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -70,42 +41,12 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_new_authentication_session
+## authentication_create_request_token
 
-> crate::models::SessionResponse get_new_authentication_session(request_token)
-Create Session
-
-You can use this method to create a fully valid session ID once a user has validated the request token. More information about how this works can be found [here](#docTextSection:NSZtgz7zptsiLYxXZ).
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**request_token** | **String** |  | Required | 
-
-### Return type
-
-[**crate::models::SessionResponse**](SessionResponse.md)
-
-### Authorization
-
-[api_key](../README.md#api_key)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## get_new_authentication_token
-
-> crate::models::TokenResponseWithExpiration get_new_authentication_token()
+> models::AuthenticationCreateRequestToken authentication_create_request_token()
 Create Request Token
 
-Create a temporary request token that can be used to validate a TMDb user login. More details about how this works can be found [here](#docTextSection:NSZtgz7zptsiLYxXZ).
+
 
 ### Parameters
 
@@ -113,11 +54,11 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**crate::models::TokenResponseWithExpiration**](TokenResponseWithExpiration.md)
+[**models::AuthenticationCreateRequestToken**](AuthenticationCreateRequestToken.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -127,63 +68,148 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_validate_authentication_token_with_login
+## authentication_create_session
 
-> crate::models::TokenResponse get_validate_authentication_token_with_login(username, password, request_token)
-Validate Request Token
-
-This method allows an application to validate a request token by entering a username and password.  #### Caution Please note, using this method is **strongly discouraged**. The preferred method of validating a request token is to have a user authenticate the request via the TMDb website. You can read about that method [here](#docTextSection:NSZtgz7zptsiLYxXZ).
-
-### Parameters
+> models::AuthenticationCreateSession authentication_create_session(request_token_body)
+Create Session
 
 
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**username** | **String** |  | Required | 
-**password** | **String** |  | Required | 
-**request_token** | **String** |  | Required | 
-
-### Return type
-
-[**crate::models::TokenResponse**](TokenResponse.md)
-
-### Authorization
-
-[api_key](../README.md#api_key)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## post_authentication_session_convert4
-
-> crate::models::SessionResponse post_authentication_session_convert4(body)
-Create Session (from v4 access token)
-
-Use this method to create a v3 session ID if you already have a valid v4 access token. The v4 token needs to be authenticated by the user. Your standard \"read token\" will not validate to create a session ID.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**AccessTokenBody**](AccessTokenBody.md) |  |  | 
+**request_token_body** | [**RequestTokenBody**](RequestTokenBody.md) |  | [required] |
 
 ### Return type
 
-[**crate::models::SessionResponse**](SessionResponse.md)
+[**models::AuthenticationCreateSession**](AuthenticationCreateSession.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## authentication_create_session_from_login
+
+> models::AuthenticationCreateSessionFromLogin authentication_create_session_from_login(login_body)
+Create Session (with login)
+
+This method allows an application to validate a request token by entering a username and password.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**login_body** | [**LoginBody**](LoginBody.md) |  | [required] |
+
+### Return type
+
+[**models::AuthenticationCreateSessionFromLogin**](AuthenticationCreateSessionFromLogin.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## authentication_create_session_from_v4_token
+
+> models::AuthenticationCreateSessionFromV4Token authentication_create_session_from_v4_token(access_token_body)
+Create Session (from v4 token)
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**access_token_body** | [**AccessTokenBody**](AccessTokenBody.md) |  | [required] |
+
+### Return type
+
+[**models::AuthenticationCreateSessionFromV4Token**](AuthenticationCreateSessionFromV4Token.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## authentication_delete_session
+
+> models::StatusResponse authentication_delete_session(session_body)
+Delete Session
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**session_body** | [**SessionBody**](SessionBody.md) |  | [required] |
+
+### Return type
+
+[**models::StatusResponse**](StatusResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## authentication_validate_key
+
+> models::StatusResponse authentication_validate_key()
+Validate Key
+
+Test your API Key to see if it's valid.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::StatusResponse**](StatusResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -1,36 +1,36 @@
-# FindApi
+# \FindApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_find_external_id**](FindApi.md#get_find_external_id) | **get** /find/{external_id} | Find by ID
+[**find_by_id**](FindApi.md#find_by_id) | **GET** /3/find/{external_id} | Find By ID
 
 
 
-## get_find_external_id
+## find_by_id
 
-> crate::models::FindByExternalIdResults get_find_external_id(external_id, external_source, language)
-Find by ID
+> models::FindResults find_by_id(external_id, external_source, language)
+Find By ID
 
-The find method makes it easy to search for objects in our database by an external id. For instance, an IMDB ID.  This method will search all objects (movies, TV shows and people) and return the results in a single response.  The supported external sources for each object are as follows.  |              | Movies | TV Shows | TV Seasons | TV Episodes | People | | ------------ | ------ | -------- | ---------- | ----------- | ------ | | IMDB ID      | ✓      | ✓        | ✗          | ✓           | ✓ | Freebase MID | ✗      | ✓        | ✓          | ✓           | ✓ | Freebase ID  | ✗      | ✓        | ✓          | ✓           | ✓ | TVDB ID      | ✗      | ✓        | ✓          | ✓           | ✗ | TVRage ID    | ✗      | ✓        | ✓          | ✓           | ✓ 
+Find data by external ID's.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**external_id** | **String** |  | Required | 
-**external_source** | **String** |  | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**external_id** | **String** |  | [required] |
+**external_source** | **String** |  | [required] |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::FindByExternalIdResults**](FindByExternalIdResults.md)
+[**models::FindResults**](FindResults.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 

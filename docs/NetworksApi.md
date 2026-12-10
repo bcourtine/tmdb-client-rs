@@ -1,19 +1,19 @@
-# NetworksApi
+# \NetworksApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_network_alternative_names_list**](NetworksApi.md#get_network_alternative_names_list) | **get** /network/{network_id}/alternative_names | Get Alternative Names
-[**get_network_details**](NetworksApi.md#get_network_details) | **get** /network/{network_id} | Get Details
-[**get_network_images**](NetworksApi.md#get_network_images) | **get** /network/{network_id}/images | Get Images
+[**network_alternative_names**](NetworksApi.md#network_alternative_names) | **GET** /3/network/{network_id}/alternative_names | Alternative Names
+[**network_details**](NetworksApi.md#network_details) | **GET** /3/network/{network_id} | Details
+[**network_images**](NetworksApi.md#network_images) | **GET** /3/network/{network_id}/images | Images
 
 
 
-## get_network_alternative_names_list
+## network_alternative_names
 
-> crate::models::AlternativeNamesList get_network_alternative_names_list(network_id)
-Get Alternative Names
+> models::AlternativeNames network_alternative_names(network_id)
+Alternative Names
 
 Get the alternative names of a network.
 
@@ -22,15 +22,15 @@ Get the alternative names of a network.
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**network_id** | **i32** |  | Required | 
+**network_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::AlternativeNamesList**](AlternativeNamesList.md)
+[**models::AlternativeNames**](AlternativeNames.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -40,27 +40,27 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_network_details
+## network_details
 
-> crate::models::Network get_network_details(network_id)
-Get Details
+> models::NetworkDetails network_details(network_id)
+Details
 
-Get the details of a network.
+
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**network_id** | **i32** |  | Required | 
+**network_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::Network**](Network.md)
+[**models::NetworkDetails**](NetworkDetails.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -70,10 +70,10 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_network_images
+## network_images
 
-> crate::models::Images get_network_images(network_id)
-Get Images
+> models::Images network_images(network_id)
+Images
 
 Get the TV network logos by id.
 
@@ -82,15 +82,15 @@ Get the TV network logos by id.
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**network_id** | **i32** |  | Required | 
+**network_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::Images**](Images.md)
+[**models::Images**](Images.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 

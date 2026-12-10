@@ -1,65 +1,72 @@
-# DiscoverApi
+# \DiscoverApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_discover_movie_paginated**](DiscoverApi.md#get_discover_movie_paginated) | **get** /discover/movie | Movie Discover
-[**get_discover_tv_paginated**](DiscoverApi.md#get_discover_tv_paginated) | **get** /discover/tv | TV Discover
+[**discover_movie**](DiscoverApi.md#discover_movie) | **GET** /3/discover/movie | Movie
+[**discover_tv**](DiscoverApi.md#discover_tv) | **GET** /3/discover/tv | TV
 
 
 
-## get_discover_movie_paginated
+## discover_movie
 
-> crate::models::MoviePaginated get_discover_movie_paginated(sort_by, certification_country, certification, certification_lte, include_adult, include_video, language, page, primary_release_year, primary_release_date_gte, primary_release_date_lte, release_date_gte, release_date_lte, vote_count_gte, vote_count_lte, vote_average_gte, vote_average_lte, with_cast, with_crew, with_companies, with_genres, with_keywords, with_people, year, without_genres, with_runtime_gte, with_runtime_lte, with_release_type, with_original_language, without_keywords, region)
-Movie Discover
+> models::MoviePage discover_movie(certification, certification_gte, certification_lte, certification_country, include_adult, include_video, language, page, primary_release_year, primary_release_date_gte, primary_release_date_lte, region, release_date_gte, release_date_lte, sort_by, vote_average_gte, vote_average_lte, vote_count_gte, vote_count_lte, watch_region, with_cast, with_companies, with_crew, with_genres, with_keywords, with_origin_country, with_original_language, with_people, with_release_type, with_runtime_gte, with_runtime_lte, with_watch_monetization_types, with_watch_providers, without_companies, without_genres, without_keywords, without_watch_providers, year)
+Movie
 
-Discover movies by different types of data like average rating, number of votes, genres and certifications. You can get a valid list of certifications from the /certifications method.  Discover also supports a nice list of sort options. See below for all of the available options.  Please note, when using `certification` \\ `certification.lte` you must also specify `certification_country`. These two parameters work together in order to filter the results. You can only filter results with the countries we have added to our [certifications list](#endpoint:faFKjuKG2HnwexAWM).  If you specify the `region` parameter, the regional release date will be used instead of the primary release date. The date returned will be the first date based on your query (ie. if a `with_release_type` is specified). It's important to note the order of the release types that are used. Specifying \"2|3\" would return the limited theatrical release date as opposed to \"3|2\" which would return the theatrical date.
+Find movies using over 30 filters and sort options.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**sort_by** | **String** | Choose from one of the many available sort options. |  | [default to popularity.desc]
-**certification_country** | **String** | Used in conjunction with the certification filter, use this to specify a country with a valid certification. |  | 
-**certification** | **String** | Filter results with a valid certification from the 'certification_country' field. |  | 
-**certification_lte** | **String** | Filter and only include movies that have a certification that is less than or equal to the specified value. |  | 
-**include_adult** | **bool** | A filter and include or exclude adult movies. |  | [default to false]
-**include_video** | **bool** | A filter to include or exclude videos. |  | [default to false]
-**language** | **String** | Specify a language to query translatable fields with. |  | [default to en-US]
-**page** | **i32** | Specify the page of results to query. |  | [default to 1]
-**primary_release_year** | **i32** | A filter to limit the results to a specific primary release year. |  | 
-**primary_release_date_gte** | **String** | Filter and only include movies that have a primary release date that is greater or equal to the specified value. |  | 
-**primary_release_date_lte** | **String** | Filter and only include movies that have a primary release date that is less than or equal to the specified value. |  | 
-**release_date_gte** | **String** | Filter and only include movies that have a release date (looking at all release dates) that is greater or equal to the specified value. |  | 
-**release_date_lte** | **String** | Filter and only include movies that have a release date (looking at all release dates) that is less than or equal to the specified value. |  | 
-**vote_count_gte** | **i32** | Filter and only include movies that have a vote count that is greater or equal to the specified value. |  | 
-**vote_count_lte** | **i32** | Filter and only include movies that have a vote count that is less than or equal to the specified value. |  | 
-**vote_average_gte** | **f32** | Filter and only include movies that have a rating that is greater or equal to the specified value. |  | 
-**vote_average_lte** | **f32** | Filter and only include movies that have a rating that is less than or equal to the specified value. |  | 
-**with_cast** | **String** | A comma separated list of person ID's. Only include movies that have one of the ID's added as an actor. |  | 
-**with_crew** | **String** | A comma separated list of person ID's. Only include movies that have one of the ID's added as a crew member. |  | 
-**with_companies** | **String** | A comma separated list of production company ID's. Only include movies that have one of the ID's added as a production company. |  | 
-**with_genres** | **String** | Comma separated value of genre ids that you want to include in the results. |  | 
-**with_keywords** | **String** | A comma separated list of keyword ID's. Only include movies that have one of the ID's added as a keyword. |  | 
-**with_people** | **String** | A comma separated list of person ID's. Only include movies that have one of the ID's added as a either a actor or a crew member. |  | 
-**year** | **i32** | A filter to limit the results to a specific year (looking at all release dates). |  | 
-**without_genres** | **String** | Comma separated value of genre ids that you want to exclude from the results. |  | 
-**with_runtime_gte** | **i32** | Filter and only inlcude movies that have a runtime that is greater or equal to a value. |  | 
-**with_runtime_lte** | **i32** | Filter and only inlcude movies that have a runtime that is less than or equal to a value. |  | 
-**with_release_type** | **i32** | Specify a comma (AND) or pipe (OR) separated value to filter release types by. These release types map to the same values found on the movie release date method. |  | 
-**with_original_language** | **String** | Specify an ISO 639-1 string to filter results by their original language value. |  | 
-**without_keywords** | **String** | Exclude items with certain keywords. You can comma and pipe seperate these values to create an 'AND' or 'OR' logic. |  | 
-**region** | **String** | Specify a ISO 3166-1 code to filter release dates. |  | 
+**certification** | Option<**String**> | use in conjunction with `region` |  |
+**certification_gte** | Option<**String**> | use in conjunction with `region` |  |
+**certification_lte** | Option<**String**> | use in conjunction with `region` |  |
+**certification_country** | Option<**String**> | use in conjunction with the `certification`, `certification.gte` and `certification.lte` filters |  |
+**include_adult** | Option<**bool**> |  |  |
+**include_video** | Option<**bool**> |  |  |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**primary_release_year** | Option<**i32**> |  |  |
+**primary_release_date_gte** | Option<**chrono::NaiveDate**> |  |  |
+**primary_release_date_lte** | Option<**chrono::NaiveDate**> |  |  |
+**region** | Option<**String**> |  |  |
+**release_date_gte** | Option<**chrono::NaiveDate**> |  |  |
+**release_date_lte** | Option<**chrono::NaiveDate**> |  |  |
+**sort_by** | Option<**String**> |  |  |
+**vote_average_gte** | Option<**f32**> |  |  |
+**vote_average_lte** | Option<**f32**> |  |  |
+**vote_count_gte** | Option<**i32**> |  |  |
+**vote_count_lte** | Option<**i32**> |  |  |
+**watch_region** | Option<**String**> | use in conjunction with `with_watch_monetization_types ` or `with_watch_providers ` |  |
+**with_cast** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_companies** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_crew** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_genres** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_keywords** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_origin_country** | Option<**String**> |  |  |
+**with_original_language** | Option<**String**> |  |  |
+**with_people** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_release_type** | Option<**i32**> | possible values are: [1, 2, 3, 4, 5, 6] can be a comma (`AND`) or pipe (`OR`) separated query, can be used in conjunction with `region` |  |
+**with_runtime_gte** | Option<**i32**> |  |  |
+**with_runtime_lte** | Option<**i32**> |  |  |
+**with_watch_monetization_types** | Option<**String**> | possible values are: [flatrate, free, ads, rent, buy] use in conjunction with `watch_region`, can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_watch_providers** | Option<**String**> | use in conjunction with `watch_region`, can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**without_companies** | Option<**String**> |  |  |
+**without_genres** | Option<**String**> |  |  |
+**without_keywords** | Option<**String**> |  |  |
+**without_watch_providers** | Option<**String**> |  |  |
+**year** | Option<**i32**> |  |  |
 
 ### Return type
 
-[**crate::models::MoviePaginated**](MoviePaginated.md)
+[**models::MoviePage**](MoviePage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -69,45 +76,59 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_discover_tv_paginated
+## discover_tv
 
-> crate::models::TvPaginated get_discover_tv_paginated(sort_by, air_date_gte, air_date_lte, first_air_date_gte, first_air_date_lte, first_air_date_year, language, page, timezone, vote_average_gte, vote_count_gte, with_genres, with_networks, without_genres, with_runtime_gte, with_runtime_lte, include_null_first_air_dates, with_original_language, without_keywords)
-TV Discover
+> models::TvPage discover_tv(air_date_gte, air_date_lte, first_air_date_year, first_air_date_gte, first_air_date_lte, include_adult, include_null_first_air_dates, language, page, screened_theatrically, sort_by, timezone, vote_average_gte, vote_average_lte, vote_count_gte, vote_count_lte, watch_region, with_companies, with_genres, with_keywords, with_networks, with_origin_country, with_original_language, with_runtime_gte, with_runtime_lte, with_status, with_watch_monetization_types, with_watch_providers, without_companies, without_genres, without_keywords, without_watch_providers, with_type)
+TV
 
-Discover TV shows by different types of data like average rating, number of votes, genres, the network they aired on and air dates.  Discover also supports a nice list of sort options. See below for all of the available options.
+Find TV shows using over 30 filters and sort options.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**sort_by** | **String** | Choose from one of the many available sort options. |  | [default to popularity.desc]
-**air_date_gte** | **String** | Filter and only include TV shows that have a air date (by looking at all episodes) that is greater or equal to the specified value. |  | 
-**air_date_lte** | **String** | Filter and only include TV shows that have a air date (by looking at all episodes) that is less than or equal to the specified value. |  | 
-**first_air_date_gte** | **String** | Filter and only include TV shows that have a original air date that is greater or equal to the specified value. Can be used in conjunction with the \"include_null_first_air_dates\" filter if you want to include items with no air date. |  | 
-**first_air_date_lte** | **String** | Filter and only include TV shows that have a original air date that is less than or equal to the specified value. Can be used in conjunction with the \"include_null_first_air_dates\" filter if you want to include items with no air date. |  | 
-**first_air_date_year** | **i32** | Filter and only include TV shows that have a original air date year that equal to the specified value. Can be used in conjunction with the \"include_null_first_air_dates\" filter if you want to include items with no air date. |  | 
-**language** | **String** | Specify a language to query translatable fields with. |  | [default to en-US]
-**page** | **i32** | Specify the page of results to query. |  | [default to 1]
-**timezone** | **String** | Used in conjunction with the air_date.gte/lte filter to calculate the proper UTC offset. |  | [default to America/New_York]
-**vote_average_gte** | **f32** | Filter and only include movies that have a rating that is greater or equal to the specified value. |  | 
-**vote_count_gte** | **i32** | Filter and only include movies that have a rating that is less than or equal to the specified value. |  | 
-**with_genres** | **String** | Comma separated value of genre ids that you want to include in the results. |  | 
-**with_networks** | **String** | Comma separated value of network ids that you want to include in the results. |  | 
-**without_genres** | **String** | Comma separated value of genre ids that you want to exclude from the results. |  | 
-**with_runtime_gte** | **i32** | Filter and only inlcude movies that have a runtime that is greater or equal to a value. |  | 
-**with_runtime_lte** | **i32** | Filter and only inlcude movies that have a runtime that is less than or equal to a value. |  | 
-**include_null_first_air_dates** | **bool** | Use this filter to include TV shows that don't have an air date while using any of the \"first_air_date\" filters. |  | [default to false]
-**with_original_language** | **String** | Specify an ISO 639-1 string to filter results by their original language value. |  | 
-**without_keywords** | **String** | Exclude items with certain keywords. You can comma and pipe seperate these values to create an 'AND' or 'OR' logic. |  | 
+**air_date_gte** | Option<**chrono::NaiveDate**> |  |  |
+**air_date_lte** | Option<**chrono::NaiveDate**> |  |  |
+**first_air_date_year** | Option<**i32**> |  |  |
+**first_air_date_gte** | Option<**chrono::NaiveDate**> |  |  |
+**first_air_date_lte** | Option<**chrono::NaiveDate**> |  |  |
+**include_adult** | Option<**bool**> |  |  |
+**include_null_first_air_dates** | Option<**bool**> |  |  |
+**language** | Option<**String**> |  |  |
+**page** | Option<**i32**> |  |  |
+**screened_theatrically** | Option<**bool**> |  |  |
+**sort_by** | Option<**String**> |  |  |
+**timezone** | Option<**String**> |  |  |
+**vote_average_gte** | Option<**f32**> |  |  |
+**vote_average_lte** | Option<**f32**> |  |  |
+**vote_count_gte** | Option<**i32**> |  |  |
+**vote_count_lte** | Option<**i32**> |  |  |
+**watch_region** | Option<**String**> | use in conjunction with `with_watch_monetization_types ` or `with_watch_providers ` |  |
+**with_companies** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_genres** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_keywords** | Option<**String**> | can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_networks** | Option<**String**> |  |  |
+**with_origin_country** | Option<**String**> |  |  |
+**with_original_language** | Option<**String**> |  |  |
+**with_runtime_gte** | Option<**i32**> |  |  |
+**with_runtime_lte** | Option<**i32**> |  |  |
+**with_status** | Option<**String**> | possible values are: [0, 1, 2, 3, 4, 5], can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_watch_monetization_types** | Option<**String**> | possible values are: [flatrate, free, ads, rent, buy] use in conjunction with `watch_region`, can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**with_watch_providers** | Option<**String**> | use in conjunction with `watch_region`, can be a comma (`AND`) or pipe (`OR`) separated query |  |
+**without_companies** | Option<**String**> |  |  |
+**without_genres** | Option<**String**> |  |  |
+**without_keywords** | Option<**String**> |  |  |
+**without_watch_providers** | Option<**String**> |  |  |
+**with_type** | Option<**String**> | possible values are: [0, 1, 2, 3, 4, 5, 6], can be a comma (`AND`) or pipe (`OR`) separated query |  |
 
 ### Return type
 
-[**crate::models::TvPaginated**](TvPaginated.md)
+[**models::TvPage**](TvPage.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 

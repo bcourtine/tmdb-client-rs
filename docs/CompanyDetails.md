@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**description** | **String** |  | [optional] 
-**headquarters** | **String** |  | [optional] 
-**homepage** | **String** |  | [optional] 
-**id** | **i32** |  | [optional] 
-**logo_path** | **String** |  | [optional] 
-**name** | **String** |  | [optional] 
-**origin_country** | **String** |  | [optional] 
-**parent_company** | [**crate::models::CompanyObject**](CompanyObject.md) |  | [optional] 
+**description** | Option<**String**> |  | [optional]
+**headquarters** | Option<**String**> |  | [optional]
+**homepage** | Option<**String**> |  | [optional]
+**id** | Option<**i32**> |  | [optional]
+**logo_path** | Option<**String**> |  | [optional]
+**name** | Option<**String**> |  | [optional]
+**origin_country** | Option<**String**> |  | [optional]
+**parent_company** | Option<[**models::CompanySummary**](CompanySummary.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -1,37 +1,37 @@
-# CollectionsApi
+# \CollectionsApi
 
-All URIs are relative to *https://api.themoviedb.org/3*
+All URIs are relative to *https://api.themoviedb.org*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_collection_details**](CollectionsApi.md#get_collection_details) | **get** /collection/{collection_id} | Get Details
-[**get_collection_images_list**](CollectionsApi.md#get_collection_images_list) | **get** /collection/{collection_id}/images | Get Images
-[**get_collection_translations_list**](CollectionsApi.md#get_collection_translations_list) | **get** /collection/{collection_id}/translations | Get Translations
+[**collection_details**](CollectionsApi.md#collection_details) | **GET** /3/collection/{collection_id} | Details
+[**collection_images**](CollectionsApi.md#collection_images) | **GET** /3/collection/{collection_id}/images | Images
+[**collection_translations**](CollectionsApi.md#collection_translations) | **GET** /3/collection/{collection_id}/translations | Translations
 
 
 
-## get_collection_details
+## collection_details
 
-> crate::models::CollectionObject get_collection_details(collection_id, language)
-Get Details
+> models::CollectionDetails collection_details(collection_id, language)
+Details
 
-Get collection details by id.
+Get collection details by ID.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**collection_id** | **i32** |  | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**collection_id** | **i32** |  | [required] |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::CollectionObject**](collectionObject.md)
+[**models::CollectionDetails**](CollectionDetails.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -41,28 +41,29 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_collection_images_list
+## collection_images
 
-> crate::models::Images get_collection_images_list(collection_id, language)
-Get Images
+> models::Images collection_images(collection_id, include_image_language, language)
+Images
 
-Get the images for a collection by id.
+Get the images that belong to a collection.
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**collection_id** | **i32** |  | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**collection_id** | **i32** |  | [required] |
+**include_image_language** | Option<**String**> | specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null` |  |
+**language** | Option<**String**> |  |  |
 
 ### Return type
 
-[**crate::models::Images**](Images.md)
+[**models::Images**](Images.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -72,28 +73,27 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
-## get_collection_translations_list
+## collection_translations
 
-> crate::models::TranslationsList get_collection_translations_list(collection_id, language)
-Get Translations
+> models::Translations collection_translations(collection_id)
+Translations
 
-Get the list translations for a collection by id.
+
 
 ### Parameters
 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**collection_id** | **i32** |  | Required | 
-**language** | **String** | Pass a ISO 639-1 value to display translated data for the fields that support it. |  | [default to <<language>>]
+**collection_id** | **i32** |  | [required] |
 
 ### Return type
 
-[**crate::models::TranslationsList**](TranslationsList.md)
+[**models::Translations**](Translations.md)
 
 ### Authorization
 
-[api_key](../README.md#api_key)
+[api_key](../README.md#api_key), [bearer](../README.md#bearer)
 
 ### HTTP request headers
 
