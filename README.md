@@ -184,7 +184,15 @@ openapi/generate.sh           # regenerate from openapi/tmdb-official.json and o
 openapi/generate.sh --update  # download the latest official specifications first
 ```
 
-The pipeline (requires Java and Python 3):
+The pipeline requires Java, Python 3 and Perl. The Nix flake provides them, with the pinned openapi-generator:
+
+```bash
+nix run .#generate              # same as openapi/generate.sh, with the tools of flake.nix
+nix develop                     # or `direnv allow`: shell with the Rust toolchain and the generation tools
+nix flake check                 # builds (feature combinations), clippy, rustdoc, generated code up to date
+```
+
+The pipeline:
 
 1. [`openapi/tmdb-official.json`](openapi/tmdb-official.json) and
    [`openapi/tmdb-official-v4.json`](openapi/tmdb-official-v4.json): official specifications, as downloaded.

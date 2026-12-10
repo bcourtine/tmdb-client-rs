@@ -3,6 +3,7 @@
 #
 #   openapi/generate.sh           # regenerate from openapi/tmdb-official*.json
 #   openapi/generate.sh --update  # first download the latest official specs
+#   nix run .#generate            # same, with the tools pinned by flake.nix
 #
 # Pipeline, for each API version:
 #   tmdb-official[-v4].json --(patch_spec.py)--> tmdb-patched[-v4].json --(openapi-generator)--> src/
@@ -20,7 +21,12 @@ SPEC_URL_V4="https://developer.themoviedb.org/v4/openapi/tmdb-api.json"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OPENAPI="$ROOT/openapi"
-JAR="$OPENAPI/.generator/openapi-generator-cli-$GENERATOR_VERSION.jar"
+# The Nix flake provides the jar (OPENAPI_GENERATOR_JAR); otherwise it is downloaded into openapi/.generator/.
+JAR="${OPENAPI_GENERATOR_JAR:-$OPENAPI/.generator/openapi-generator-cli-$GENERATOR_VERSION.jar}"
+if [[ "$(basename "$JAR")" != *"openapi-generator-cli-$GENERATOR_VERSION.jar" ]]; then
+    echo "$JAR is not openapi-generator $GENERATOR_VERSION (update flake.nix or GENERATOR_VERSION)" >&2
+    exit 1
+fi
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

@@ -15,6 +15,11 @@ openapi/generate.sh           # regenerate v3 and v4 from openapi/tmdb-official*
 openapi/generate.sh --update  # download the latest official specs first
 ```
 
+Nix: `flake.nix` pins the Rust toolchain and openapi-generator (jar fetched by hash; its version must match
+`GENERATOR_VERSION` in `generate.sh`, which uses `$OPENAPI_GENERATOR_JAR` when set). `nix run .#generate` regenerates,
+`nix flake check` builds feature combinations, runs clippy/rustdoc with `--deny warnings` and checks that the generated
+code is up to date (no network: endpoint tests are not run). `.envrc` loads the flake and the gitignored `.env`.
+
 Pipeline: `tmdb-official.json` → `patch_spec.py` → `tmdb-patched.json` → openapi-generator (pinned version, jar
 downloaded into the gitignored `openapi/.generator/`), run twice (blocking, async) → post-processing in `generate.sh`.
 
@@ -25,7 +30,7 @@ downloaded into the gitignored `openapi/.generator/`), run twice (blocking, asyn
   fields), then rerun `openapi/generate.sh`. `tmdb-official.json` stays as downloaded.
 - **CAN** edit: `src/lib.rs`, `src/v4/mod.rs`, `src/files/`, `tests/append_to_response.rs`, `tests/v4_authenticated.rs`,
   `tests/external_id_tests.rs`, `examples/`,
-  `README.md` (outside markers), `openapi/*.py`, `openapi/generate.sh`.
+  `README.md` (outside markers), `openapi/*.py`, `openapi/generate.sh`, `flake.nix`.
 
 ### patch_spec.py
 
