@@ -20,7 +20,7 @@ and give its models proper names (see [Code generation](#code-generation)).
 
 ```toml
 [dependencies]
-tmdb_client = "2.0.0"
+tmdb_client = "2.1.0"
 ```
 
 ### Optional features
@@ -35,9 +35,9 @@ tmdb_client = "2.0.0"
 
 ```toml
 # Async only
-tmdb_client = { version = "2.0.0", default-features = false, features = ["async", "native-tls"] }
+tmdb_client = { version = "2.1.0", default-features = false, features = ["async", "native-tls"] }
 # Both clients, with rustls
-tmdb_client = { version = "2.0.0", default-features = false, features = ["blocking", "async", "rustls-tls"] }
+tmdb_client = { version = "2.1.0", default-features = false, features = ["blocking", "async", "rustls-tls"] }
 ```
 
 When neither `blocking` nor `async` is enabled, only the models (`tmdb_client::models`) are available.

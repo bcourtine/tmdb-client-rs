@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-10
+
 ### Added
 
 - **TMDB API v4** support, in `tmdb_client::v4` (`models`, blocking `apis`, `async_apis`), generated from the
@@ -18,11 +20,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - lists: `list_details`, `list_create`, `list_update`, `list_delete`, `list_add_items`, `list_update_items`,
     `list_remove_items`, `list_clear`, `list_item_status`.
 - `TMDB_ACCESS_TOKEN` environment variable (`tmdb_client::ACCESS_TOKEN_ENV_VAR`).
+- Nix flake (`flake.nix`): pinned Rust toolchain and openapi-generator, `nix run .#generate` to regenerate the client,
+  `nix flake check` (feature builds, clippy, rustdoc, generated code up to date). `Cargo.lock` is now committed.
 
 ### Changed
 
 - `Configuration::from_env()` uses the bearer token of `TMDB_ACCESS_TOKEN` when it is set, and falls back to the v3
   API key of `TMDB_API_KEY` as before.
+
+### Fixed
+
+- Repository documentation: 5 files of `docs/` had a wrong case in git (e.g. `TVSeasonsApi.md` instead of
+  `TvSeasonsApi.md`), breaking the README links on case-sensitive systems.
 
 ## [2.0.0] - 2026-12-10
 
@@ -608,7 +617,8 @@ was used by several endpoints.
 
 </details>
 
-[Unreleased]: https://github.com/bcourtine/tmdb-client-rs/compare/2.0.0...HEAD
+[Unreleased]: https://github.com/bcourtine/tmdb-client-rs/compare/2.1.0...HEAD
+[2.1.0]: https://github.com/bcourtine/tmdb-client-rs/compare/2.0.0...2.1.0
 [2.0.0]: https://github.com/bcourtine/tmdb-client-rs/compare/1.8.0...2.0.0
 [1.8.0]: https://github.com/bcourtine/tmdb-client-rs/compare/1.7.0...1.8.0
 [1.7.0]: https://github.com/bcourtine/tmdb-client-rs/compare/1.6.0...1.7.0
