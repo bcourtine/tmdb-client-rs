@@ -122,7 +122,8 @@ let movie_ids = exports::get_movie_ids(date)?;
 
 ## Migrating from 1.x
 
-2.0 is generated from the official TMDB specification instead of a hand-maintained one:
+See the [CHANGELOG](CHANGELOG.md) for the complete list of breaking changes and the 1.x → 2.0 function and model
+tables. In short, 2.0 is generated from the official TMDB specification instead of a hand-maintained one:
 
 - The `APIClient` facade and the `XxxApi` traits are replaced by free functions taking a `&Configuration` and a
   `XxxParams` struct: `client.movies_api().get_movie_details(550, None, None, None)` becomes
