@@ -15,16 +15,15 @@ categories = ["api-bindings"]
 edition = "2021"
 
 [dependencies]
-chrono = { version = "^0.4", features = ["serde"], optional = true }
-flate2 = { version = "^1.1", optional = true }
-percent-encoding = "^2.3"
-reqwest = { version = "0.13", default-features = false, features = ["json", "gzip", "query", "form", "multipart"] }
-serde = { version = "^1.0", features = ["derive"] }
-serde_json = "^1.0"
-serde_path_to_error = { version = "^0.1", optional = true }
-serde_with = { version = "^3.14", default-features = false, features = ["base64", "std", "macros"] }
-thiserror = "2.0"
-url = "^2.5"
+chrono = { version = "0.4.45", features = ["serde"], optional = true }
+flate2 = { version = "1.1.11", optional = true }
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "gzip", "query", "form", "multipart"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+serde_path_to_error = { version = "0.1.20", optional = true }
+serde_with = { version = "3.25.0", default-features = false, features = ["base64", "std", "macros"] }
+thiserror = "2.0.21"
 
 [features]
 default = ["native-tls", "blocking"]
@@ -35,5 +34,5 @@ blocking = ["reqwest/blocking", "dep:chrono", "dep:serde_path_to_error"]
 async = ["dep:chrono", "dep:serde_path_to_error"]
 
 [dev-dependencies]
-futures = "0.3"
-tokio = { version = "1.47", features = ["macros", "rt-multi-thread"] }
+futures = "0.3.34"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

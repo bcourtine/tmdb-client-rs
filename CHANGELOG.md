@@ -94,6 +94,9 @@ instead of a hand-maintained one. The public API is completely different: see th
 - `reqwest` is upgraded to 0.13 (`Configuration::client` is a `reqwest` 0.13 client).
 - The `daily-exports` feature now enables the `blocking` feature (the exports are downloaded with the blocking client).
 - `rustls-tls` now enables `reqwest/rustls` (reqwest 0.13 naming).
+- Minimum versions of all dependencies raised to their latest release (`chrono` 0.4.45, `serde` 1.0.230,
+  `serde_json` 1.0.157, `serde_with` 3.25, `thiserror` 2.0.21...).
+- The `url` dependency is removed (no longer used).
 
 ### Added
 
