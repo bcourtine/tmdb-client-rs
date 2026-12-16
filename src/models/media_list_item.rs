@@ -47,6 +47,8 @@ pub struct MediaListItem {
     pub name: Option<String>,
     #[serde(rename = "original_name", skip_serializing_if = "Option::is_none")]
     pub original_name: Option<String>,
+    #[serde(rename = "first_air_date", skip_serializing_if = "Option::is_none")]
+    pub first_air_date: Option<String>,
 }
 
 impl MediaListItem {
@@ -69,6 +71,7 @@ impl MediaListItem {
             vote_count: None,
             name: None,
             original_name: None,
+            first_air_date: None,
         }
     }
 }

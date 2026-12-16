@@ -185,7 +185,7 @@ Name | Type | Description  | Required | Notes
 
 ## tv_episode_details
 
-> models::TvEpisodeDetails tv_episode_details(series_id, season_number, episode_number, append_to_response, language)
+> models::TvEpisodeDetails tv_episode_details(series_id, season_number, episode_number, append_to_response, language, include_image_language)
 Details
 
 Query the details of a TV episode.
@@ -200,6 +200,7 @@ Name | Type | Description  | Required | Notes
 **episode_number** | **i32** |  | [required] |
 **append_to_response** | Option<**String**> | comma separated list of endpoints within this namespace, 20 items max |  |
 **language** | Option<**String**> |  |  |
+**include_image_language** | Option<**String**> | specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null` |  |
 
 ### Return type
 

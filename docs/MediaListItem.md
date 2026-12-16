@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **vote_count** | Option<**i32**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **original_name** | Option<**String**> |  | [optional]
+**first_air_date** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
