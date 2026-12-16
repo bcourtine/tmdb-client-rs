@@ -247,6 +247,8 @@ ARRAY_FIELDS = set()
 MODEL_FIELD_TYPES = {
     ("ListCheckItemStatus", "id"): STRING,
     ("ListDetails", "id"): INT32,
+    # TV entries in the official multi-search example carry this field.
+    ("MediaListItem", "first_air_date"): STRING,
     # The example of the official spec shows TV shows.
     ("CollectionDetails", "parts"): {"type": "array", "items": {"$ref": "#/components/schemas/MovieListItem"}},
 }
@@ -526,11 +528,17 @@ class Patcher:
             op["responses"] = {"200": {"description": resp.get("description", "OK"),
                                        "content": {"application/json": {"schema": schema}}}}
 
-        # append_to_response fields.
+        # append_to_response fields and parameters inherited from appended operations.
+        operations = {op["operationId"]: op for _, _, op in ops}
         for op_id, fields in APPEND_TO_RESPONSE.items():
             target = self.components[roots[op_id]["$ref"].split("/")[-1]]
             for field, sub in fields.items():
                 target["properties"][field] = copy.deepcopy(roots[sub])
+            if "images" in fields:
+                params = operations[op_id]["parameters"]
+                if not any(p["name"] == "include_image_language" and p["in"] == "query" for p in params):
+                    params.extend(copy.deepcopy(p) for p in operations[fields["images"]]["parameters"]
+                                  if p["name"] == "include_image_language" and p["in"] == "query")
 
         for (model, prop), schema in MODEL_FIELD_TYPES.items():
             self.components[model]["properties"][prop] = copy.deepcopy(schema)

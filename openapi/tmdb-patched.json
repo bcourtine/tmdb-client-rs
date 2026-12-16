@@ -1685,6 +1685,9 @@
           },
           "original_name": {
             "type": "string"
+          },
+          "first_air_date": {
+            "type": "string"
           }
         }
       },
@@ -6579,6 +6582,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "include_image_language",
+            "in": "query",
+            "description": "specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -8733,6 +8744,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "include_image_language",
+            "in": "query",
+            "description": "specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -9673,6 +9692,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "include_image_language",
+            "in": "query",
+            "description": "specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -10204,6 +10231,14 @@
           {
             "name": "language",
             "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_image_language",
+            "in": "query",
+            "description": "specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`",
             "schema": {
               "type": "string"
             }

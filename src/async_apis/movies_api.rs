@@ -69,6 +69,8 @@ pub struct MovieDetailsParams {
     /// comma separated list of endpoints within this namespace, 20 items max
     pub append_to_response: Option<String>,
     pub language: Option<String>,
+    /// specify a comma separated list of ISO-639-1 values to query, for example: `en-US,null`
+    pub include_image_language: Option<String>,
 }
 
 /// struct for passing parameters to the method [`movie_external_ids`]
@@ -737,6 +739,9 @@ pub async fn movie_details(
     }
     if let Some(ref param_value) = params.language {
         req_builder = req_builder.query(&[("language", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = params.include_image_language {
+        req_builder = req_builder.query(&[("include_image_language", &param_value.to_string())]);
     }
     if let Some(ref apikey) = configuration.api_key {
         let key = apikey.key.clone();
